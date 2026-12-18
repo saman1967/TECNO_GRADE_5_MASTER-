@@ -215,6 +215,122 @@
           "verified": "Use for official exam notices and evaluation information"
         }
       ]
+    },
+    {
+      "id": "integrated-aesthetics",
+      "name_si": "සෞන්දර්ය අධ්‍යාපනය",
+      "status": "official_grade5_guide_transcription_pending",
+      "terms": [
+        {
+          "term": 1,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 2,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 3,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        }
+      ],
+      "official_references": [
+        {
+          "title": "Ministry of Education 2025 National Curriculum Framework pilot structure",
+          "url": "https://educationforum.lk/wp-content/uploads/2025/07/MoE_2025_Reforms.pdf",
+          "verified": "Learning area listed in the primary curriculum framework material; applicable Grade 5 teacher guide mapping pending"
+        }
+      ]
+    },
+    {
+      "id": "health-physical-education",
+      "name_si": "සෞඛ්‍ය හා ශාරීරික අධ්‍යාපනය",
+      "status": "official_grade5_guide_transcription_pending",
+      "terms": [
+        {
+          "term": 1,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 2,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 3,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        }
+      ],
+      "official_references": [
+        {
+          "title": "Ministry of Education 2025 National Curriculum Framework pilot structure",
+          "url": "https://educationforum.lk/wp-content/uploads/2025/07/MoE_2025_Reforms.pdf",
+          "verified": "Learning area listed in the primary curriculum framework material; applicable Grade 5 teacher guide mapping pending"
+        }
+      ]
+    },
+    {
+      "id": "co-curricular",
+      "name_si": "විෂය සමගාමී ක්‍රියාකාරකම්",
+      "status": "official_grade5_guide_transcription_pending",
+      "terms": [
+        {
+          "term": 1,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 2,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 3,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        }
+      ],
+      "official_references": [
+        {
+          "title": "Ministry of Education 2025 National Curriculum Framework pilot structure",
+          "url": "https://educationforum.lk/wp-content/uploads/2025/07/MoE_2025_Reforms.pdf",
+          "verified": "Learning area listed in the primary curriculum framework material; applicable Grade 5 teacher guide mapping pending"
+        }
+      ]
+    },
+    {
+      "id": "elementary-science",
+      "name_si": "මූලික විද්‍යාව හා තාක්ෂණය",
+      "status": "official_grade5_guide_transcription_pending",
+      "terms": [
+        {
+          "term": 1,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 2,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 3,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        }
+      ],
+      "official_references": [
+        {
+          "title": "Ministry of Education 2025 National Curriculum Framework pilot structure",
+          "url": "https://educationforum.lk/wp-content/uploads/2025/07/MoE_2025_Reforms.pdf",
+          "verified": "Learning area listed in the primary curriculum framework material; applicable Grade 5 teacher guide mapping pending"
+        }
+      ]
     }
   ],
   "official_nie_resources": [
