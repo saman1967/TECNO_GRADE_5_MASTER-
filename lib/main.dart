@@ -7,7 +7,6 @@ class TecnoGrade5App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const navy = Color(0xFF102A56);
     return MaterialApp(
       title: 'TECNO GRADE 5 MASTER',
       debugShowCheckedModeBanner: false,
@@ -36,7 +35,7 @@ class StudentDashboard extends StatelessWidget {
     ];
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: navy,
+        backgroundColor: const Color(0xFF102A56),
         foregroundColor: Colors.white,
         title: const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
