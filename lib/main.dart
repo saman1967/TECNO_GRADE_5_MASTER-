@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'services/lesson_paper_service.dart';
+import 'services/learning_progress.dart';
 
 const Color navy = Color(0xFF102A56);
 const Color blue = Color(0xFF1769AA);
@@ -63,6 +64,8 @@ class _StudentDashboardState extends State<StudentDashboard> {
                     Text('ශිෂ්‍යත්වයට අදත් සූදානම් වෙමු!', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
                     SizedBox(height: 8), Text('ඔබේ දැනුම දිනෙන් දින වැඩි කරගන්න.', style: TextStyle(color: Colors.white)),
                   ])),
+                const SizedBox(height: 14),
+                const LearningJourneyCard(),
                 const SizedBox(height: 18),
                 Wrap(spacing: 12, runSpacing: 12, children: [
                   SizedBox(width: 260, child: FilledButton.icon(
@@ -123,6 +126,52 @@ class _StudentDashboardState extends State<StudentDashboard> {
     'elementary-science' => Icons.science_rounded,
     _ => Icons.translate_rounded,
   };
+}
+
+class LearningJourneyCard extends StatelessWidget {
+  const LearningJourneyCard({super.key});
+  @override
+  Widget build(BuildContext context) => FutureBuilder<List<dynamic>>(
+    future: Future.wait([LearningProgress.completedLessons(), LearningProgress.totalXp(), LearningProgress.streak()]),
+    builder: (context, snapshot) {
+      final done = snapshot.data == null ? <String>{} : snapshot.data![0] as Set<String>;
+      final xp = snapshot.data == null ? 0 : snapshot.data![1] as int;
+      final streak = snapshot.data == null ? 0 : snapshot.data![2] as int;
+      final level = xp ~/ 100 + 1;
+      return Card(elevation: 2, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            const CircleAvatar(radius: 23, backgroundColor: Color(0xFFFFF1C7), child: Icon(Icons.emoji_events, color: Color(0xFFB77900), size: 28)),
+            const SizedBox(width: 12),
+            const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('මගේ ඉගෙනුම් ගමන', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: navy)),
+              Text('පුංචි පියවරකින් විශාල ජයග්‍රහණයක්!', style: TextStyle(color: Colors.black54, fontSize: 12)),
+            ])),
+            Text('LEVEL $level', style: const TextStyle(color: blue, fontWeight: FontWeight.bold)),
+          ]),
+          const SizedBox(height: 14),
+          Row(children: [
+            Expanded(child: _JourneyStat(icon: Icons.stars_rounded, value: '$xp XP', label: 'ලකුණු')),
+            Expanded(child: _JourneyStat(icon: Icons.menu_book_rounded, value: '${done.length}', label: 'අවසන් කළ පාඩම්')),
+            Expanded(child: _JourneyStat(icon: Icons.local_fire_department_rounded, value: '$streak', label: 'දින අඛණ්ඩව')),
+          ]),
+          const SizedBox(height: 12),
+          ClipRRect(borderRadius: BorderRadius.circular(10), child: LinearProgressIndicator(value: (xp % 100) / 100, minHeight: 9, backgroundColor: const Color(0xFFE8EEF6), color: const Color(0xFFFFB300))),
+          const SizedBox(height: 5),
+          Text('${100 - (xp % 100)} XP තව එකතු කර ඊළඟ Level එකට යමු!', style: const TextStyle(fontSize: 11, color: Colors.black54)),
+        ])));
+    },
+  );
+}
+class _JourneyStat extends StatelessWidget {
+  final IconData icon; final String value; final String label;
+  const _JourneyStat({required this.icon, required this.value, required this.label});
+  @override
+  Widget build(BuildContext context) => Column(children: [
+    Icon(icon, color: blue, size: 22), const SizedBox(height: 3),
+    Text(value, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17, color: navy)),
+    Text(label, textAlign: TextAlign.center, style: const TextStyle(fontSize: 10, color: Colors.black54)),
+  ]);
 }
 
 class DigitalTeacherPage extends StatelessWidget {
@@ -465,10 +514,18 @@ class _QuizPageState extends State<QuizPage> {
               const SizedBox(height: 6), Text(q['why'] as String),
             ]))),
           const SizedBox(height: 12),
-          FilledButton.icon(onPressed: () => setState(() {
-            if (questionIndex + 1 < questions.length) { questionIndex++; selected=-1; checked=false; }
-            else { finished=true; }
-          }), icon: const Icon(Icons.arrow_forward), label: Text(questionIndex + 1 < questions.length ? 'ඊළඟ ප්‍රශ්නය' : 'ප්‍රතිඵල බලන්න')),
+          FilledButton.icon(onPressed: () async {
+            if (questionIndex + 1 < questions.length) {
+              setState(() { questionIndex++; selected=-1; checked=false; });
+            } else {
+              final id = widget.lesson['id']?.toString() ?? widget.lesson['title'].toString();
+              final xp = await LearningProgress.awardLesson(id, score, questions.length);
+              if (mounted) setState(() { finished=true; });
+              if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text('ජයග්‍රහණයක්! ඔබට XP ලකුණු එකතු වුණා. මුළු ලකුණු: $xp ⭐')),
+              );
+            }
+          }, icon: const Icon(Icons.arrow_forward), label: Text(questionIndex + 1 < questions.length ? 'ඊළඟ ප්‍රශ්නය' : 'ප්‍රතිඵල බලන්න')),
         ],
       ]),
     );
