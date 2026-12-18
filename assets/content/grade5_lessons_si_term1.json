@@ -9,6 +9,82 @@
   },
   "subjects": [
     {
+      "id": "general-ability",
+      "title": "සාමාන්‍ය හැකියාව (I පත්‍රය)",
+      "status": "practice_topics_added",
+      "lessons": [
+        {
+          "id": "iq-patterns",
+          "title": "සංඛ්‍යා හා රූප රටා",
+          "summary": "රටාව හඳුනාගෙන ඊළඟ අංගය තෝරාගැනීම.",
+          "content": [
+            "අනුපිළිවෙළේ වෙනස්වීම නිරීක්ෂණය කරන්න.",
+            "එකතු කිරීම, අඩු කිරීම හෝ හැඩයේ වෙනස හඳුනාගන්න.",
+            "එම නීතිය ඊළඟ අංගයට යොදන්න."
+          ],
+          "activity": "2, 4, 6, 8, __ යන රටාව සම්පූර්ණ කරන්න.",
+          "questions": [
+            {
+              "q": "2, 4, 6, 8, __ හි ඊළඟ සංඛ්‍යාව කුමක්ද?",
+              "options": [
+                "9",
+                "10",
+                "12"
+              ],
+              "answer": 1,
+              "why": "සෑම පියවරකම 2 බැගින් එකතු වේ."
+            }
+          ]
+        },
+        {
+          "id": "iq-classification",
+          "title": "වර්ගීකරණය හා සමානතා",
+          "summary": "වස්තු අතර පොදු සහ වෙනස් ලක්ෂණ හඳුනාගැනීම.",
+          "content": [
+            "වස්තු කිහිපයක ලක්ෂණ සසඳන්න.",
+            "එකම කාණ්ඩයට අයත් නොවන අංගය සොයන්න.",
+            "තෝරාගැනීමට හේතුව පැහැදිලි කරන්න."
+          ],
+          "activity": "ඇපල්, අඹ, කෙසෙල්, කැරට් යන වචන අතර වෙනස් අංගය හඳුනාගන්න.",
+          "questions": [
+            {
+              "q": "ඇපල්, අඹ, කෙසෙල්, කැරට් අතර වෙනස් වන්නේ කුමක්ද?",
+              "options": [
+                "ඇපල්",
+                "අඹ",
+                "කැරට්"
+              ],
+              "answer": 2,
+              "why": "කැරට් එළවළුවකි; අනෙක්වා පලතුරු වේ."
+            }
+          ]
+        },
+        {
+          "id": "iq-reasoning",
+          "title": "තර්කනය හා උපදෙස්",
+          "summary": "තොරතුරු අනුව නිගමන ගැනීම සහ උපදෙස් පිළිපැදීම.",
+          "content": [
+            "දී ඇති තොරතුරු හොඳින් කියවන්න.",
+            "අදාළ කරුණු පමණක් භාවිත කරන්න.",
+            "නිගමනයට යන පියවර සලකා බලන්න."
+          ],
+          "activity": "නිවසේ සිට පාසලට යන මාර්ගය පියවර 4කින් ලියන්න.",
+          "questions": [
+            {
+              "q": "සියලුම රෝස මල් පැළෑටි වේ. එවිට රෝස මලක් යනු කුමක්ද?",
+              "options": [
+                "පැළෑටියක්",
+                "සතෙක්",
+                "ගලක්"
+              ],
+              "answer": 0,
+              "why": "දී ඇති ප්‍රකාශය අනුව රෝස මල් පැළෑටි වේ."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "sinhala",
       "title": "සිංහල",
       "status": "starter_lessons",
@@ -140,14 +216,108 @@
     {
       "id": "environment",
       "title": "පරිසරය",
-      "status": "content_pending_official_source",
-      "lessons": []
+      "status": "starter_lessons",
+      "lessons": [
+        {
+          "id": "env-living",
+          "title": "ජීවී හා අජීවී දේ",
+          "summary": "පරිසරයේ ජීවී සහ අජීවී දේ වෙන්කර හඳුනාගැනීම.",
+          "content": [
+            "ජීවී දේ වර්ධනය වන අතර ආහාර හා ජලය අවශ්‍ය වේ.",
+            "අජීවී දේ තනිව වර්ධනය නොවේ.",
+            "අප අවට ඇති දේ නිරීක්ෂණය කර කාණ්ඩ කරන්න."
+          ],
+          "activity": "ඔබේ වටපිටාවේ ජීවී දේ 5ක් සහ අජීවී දේ 5ක් ලියන්න.",
+          "questions": [
+            {
+              "q": "පහත සඳහන් දේවලින් ජීවියෙකු වන්නේ කුමක්ද?",
+              "options": [
+                "ගස",
+                "ගල",
+                "පුටුව"
+              ],
+              "answer": 0,
+              "why": "ගස වර්ධනය වන ජීවියෙකි."
+            }
+          ]
+        },
+        {
+          "id": "env-health",
+          "title": "සෞඛ්‍ය සම්පන්න පුරුදු",
+          "summary": "පිරිසිදුකම සහ සෞඛ්‍ය ආරක්ෂාව.",
+          "content": [
+            "ආහාර ගැනීමට පෙර සහ වැසිකිළි භාවිතයෙන් පසු අත් සෝදන්න.",
+            "පිරිසිදු ජලය පානය කරන්න.",
+            "සමබර ආහාර සහ ප්‍රමාණවත් නින්ද ලබාගන්න."
+          ],
+          "activity": "දිනපතා අනුගමනය කරන සෞඛ්‍ය පුරුදු තුනක් සටහන් කරන්න.",
+          "questions": [
+            {
+              "q": "ආහාර ගැනීමට පෙර කළ යුතු හොඳම පුරුද්ද කුමක්ද?",
+              "options": [
+                "අත් සෝදීම",
+                "අත් නොසෝදා ආහාර ගැනීම",
+                "අපිරිසිදු ජලය පානය කිරීම"
+              ],
+              "answer": 0,
+              "why": "අත් සෝදීමෙන් රෝගකාරක පැතිරීම අඩු වේ."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "english",
       "title": "ඉංග්‍රීසි",
-      "status": "content_pending_official_source",
-      "lessons": []
+      "status": "starter_lessons",
+      "lessons": [
+        {
+          "id": "en-greetings",
+          "title": "Greetings and Introductions",
+          "summary": "Using simple greetings and introducing yourself.",
+          "content": [
+            "Use “Good morning” to greet someone in the morning.",
+            "Say “My name is …” to introduce yourself.",
+            "Ask “How are you?” politely."
+          ],
+          "activity": "Write three short sentences to introduce yourself.",
+          "questions": [
+            {
+              "q": "Choose the correct greeting for the morning.",
+              "options": [
+                "Good morning",
+                "Good night",
+                "Good bye"
+              ],
+              "answer": 0,
+              "why": "“Good morning” is used in the morning."
+            }
+          ]
+        },
+        {
+          "id": "en-nouns",
+          "title": "Naming Words",
+          "summary": "Recognising common nouns in simple sentences.",
+          "content": [
+            "A noun names a person, place, animal or thing.",
+            "Examples: teacher, school, dog and book.",
+            "Look for the naming word in a sentence."
+          ],
+          "activity": "Write five nouns you can see in your classroom.",
+          "questions": [
+            {
+              "q": "Which word is a naming word?",
+              "options": [
+                "run",
+                "school",
+                "quickly"
+              ],
+              "answer": 1,
+              "why": "“School” names a place."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "religion",
@@ -158,8 +328,32 @@
     {
       "id": "second-language",
       "title": "දෙවන ජාතික භාෂාව",
-      "status": "content_pending_official_source",
-      "lessons": []
+      "status": "starter_lessons",
+      "lessons": [
+        {
+          "id": "ta-greetings",
+          "title": "දෙමළ ආචාර කිරීම",
+          "summary": "දෛනික සරල දෙමළ ආචාර වචන හඳුනාගැනීම.",
+          "content": [
+            "வணக்கம் (Vanakkam) – ආයුබෝවන්.",
+            "நன்றி (Nandri) – ස්තුතියි.",
+            "எப்படி இருக்கிறீர்கள்? (Eppadi irukkireergal?) – ඔබට කොහොමද?"
+          ],
+          "activity": "මෙම දෙමළ වචන තුන කියවා ලියා පුහුණු වන්න.",
+          "questions": [
+            {
+              "q": "“வணக்கம்” යන්නෙහි සිංහල අර්ථය කුමක්ද?",
+              "options": [
+                "ආයුබෝවන්",
+                "ස්තුතියි",
+                "සමාවෙන්න"
+              ],
+              "answer": 0,
+              "why": "வணக்கம் යනු ආචාර කිරීමේ වචනයයි."
+            }
+          ]
+        }
+      ]
     }
   ],
   "religion_tracks": [
@@ -219,5 +413,41 @@
     }
   ],
   "content_status": "partial_verified_scope_and_starter_lessons",
-  "note": "The NIE recovery-plan page includes Grade 5 Term 1 Tamil, Second National Language Sinhala, Mathematics, Environment Related Activities, Christianity and Islam resources. Buddhism and Hinduism are kept as separate optional supplementary tracks until the school's official Grade 5 religious syllabus is confirmed. This catalog does not claim complete coverage of all terms or all Grade 5 lessons."
+  "note": "This is a starter learning dataset, not a complete Grade 5 syllabus. Complete lesson coverage must be populated term-by-term from the current NIE teacher guides and official school curriculum. Scholarship exam practice is organized separately by Paper I general ability and Paper II curriculum knowledge.",
+  "scholarship_exam": {
+    "title": "ශිෂ්‍යත්ව විභාග පුහුණුව",
+    "papers": [
+      {
+        "id": "paper1",
+        "title": "I පත්‍රය – සාමාන්‍ය හැකියාව",
+        "skills": [
+          "ආදේශනය",
+          "අර්ථකථනය",
+          "අනාවැකි කීම",
+          "පරිවර්තනය",
+          "ගැටලු විසඳීම",
+          "සම්බන්ධතා හඳුනාගැනීම",
+          "හේතු–ඵල හඳුනාගැනීම",
+          "තොරතුරු සංවිධානය",
+          "නිරීක්ෂණය",
+          "තර්කනය",
+          "අවකාශීය සම්බන්ධතා",
+          "උපදෙස් අනුගමනය"
+        ],
+        "status": "practice_bank_to_be_built"
+      },
+      {
+        "id": "paper2",
+        "title": "II පත්‍රය – විෂය දැනුම",
+        "areas": [
+          "මව් භාෂාව",
+          "ගණිතය",
+          "පරිසරය ආශ්‍රිත ක්‍රියාකාරකම්",
+          "භාෂා අවබෝධය හා ලිවීම"
+        ],
+        "status": "practice_bank_to_be_built"
+      }
+    ],
+    "note": "Paper coverage must be aligned to current Department of Examinations instructions and current NIE Grade 5 syllabus. Do not treat religion or second-language enrichment as separate guaranteed scholarship paper sections."
+  }
 }
