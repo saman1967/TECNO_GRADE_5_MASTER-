@@ -346,9 +346,23 @@ class _PaperGeneratorPageState extends State<PaperGeneratorPage> {
     paper = LessonPaperService.generate(widget.lesson, count: count.clamp(1,total), seed: seed);
   }
   Future<void> _run(Future<void> Function() action) async {
+    if (busy) return;
     setState(() => busy = true);
-    try { await action(); }
-    finally { if (mounted) setState(() => busy = false); }
+    try {
+      await action();
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('ක්‍රියාවලිය අසාර්ථකයි: $error'),
+            duration: const Duration(seconds: 8),
+            action: SnackBarAction(label: 'OK', onPressed: () {}),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
   }
 
   @override
