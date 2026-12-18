@@ -591,7 +591,41 @@
               "difficulty": "challenging",
               "type": "mcq"
             }
-          ]
+          ],
+          "lesson_plan": {
+            "status": "teacher_authored_learning_sequence_pending_official_teacher_guide_validation",
+            "source_alignment": "Use the applicable NIE Grade 5 syllabus and Teacher Guide; this teaching sequence is original pedagogy, not copied official text.",
+            "objectives": [
+              "කෙටි කතාවකට අවධානයෙන් සවන් දීම",
+              "ප්‍රධාන සිදුවීම් සහ චරිත හඳුනාගැනීම",
+              "අසාගත් කරුණු මත පදනම්ව සම්පූර්ණ වාක්‍යවලින් පිළිතුරු දීම"
+            ],
+            "prior_knowledge": [
+              "කතාවක් අසා තිබේද? කතාවක චරිත කවුද?"
+            ],
+            "teacher_explanation": [
+              "ගුරුවරයා කෙටි කතාවක් පැහැදිලි හඬින් දෙවරක් කියවයි.",
+              "පළමු වර සම්පූර්ණ අදහස අසන්න. දෙවන වර චරිත, ස්ථානය සහ සිදුවීම් සටහන් කරන්න.",
+              "කතාවේ මුල, මැද සහ අවසානය එකට ගළපන්න."
+            ],
+            "worked_example": "කතාවක අම්මා වෙළඳපොළට ගොස් පලතුරු ගෙන එයි. ප්‍රශ්නය: අම්මා ගියේ කොහේද? පිළිතුර: අම්මා වෙළඳපොළට ගියාය.",
+            "guided_practice": [
+              "කවුද කතාවේ ප්‍රධාන චරිතය?",
+              "සිදුවීම සිදු වූයේ කොහේද?",
+              "අවසානයේ සිදු වූයේ කුමක්ද?"
+            ],
+            "independent_practice": [
+              "ගෙදර කෙනෙකු කියවන කෙටි කතාවකට සවන් දෙන්න.",
+              "කතාවේ සිදුවීම් තුන අනුපිළිවෙළින් ලියන්න."
+            ],
+            "formative_assessment": [
+              "කතාවේ ප්‍රධාන අදහස වාක්‍යයකින් කියන්න.",
+              "චරිත දෙකක් නම් කරන්න."
+            ],
+            "remedial_support": "පිළිතුරු දීමට අපහසු නම් කතාව කෙටි කොටස්වලට බෙදා නැවත අසා, එක් කොටසකට එක් ප්‍රශ්නයක් බැගින් පිළිතුරු දෙන්න.",
+            "teaching_approach": "I do → We do → You do",
+            "age_appropriate": true
+          }
         },
         {
           "id": "si-reading",
@@ -734,7 +768,42 @@
               "difficulty": "challenging",
               "type": "mcq"
             }
-          ]
+          ],
+          "lesson_plan": {
+            "status": "teacher_authored_learning_sequence_pending_official_teacher_guide_validation",
+            "source_alignment": "Use the applicable NIE Grade 5 syllabus and Teacher Guide; this teaching sequence is original pedagogy, not copied official text.",
+            "objectives": [
+              "වචන නිවැරදි උච්චාරණයෙන් කියවීම",
+              "විරාම ලකුණු අනුව නවතිමින් කියවීම",
+              "කියවූ ඡේදයේ ප්‍රධාන අදහස හඳුනාගැනීම"
+            ],
+            "prior_knowledge": [
+              "පොතක මාතෘකාව සහ රූප බලලා කතාව ගැන අනුමාන කරන්න."
+            ],
+            "teacher_explanation": [
+              "ගුරුවරයා ඡේදය ආදර්ශයක් ලෙස කියවයි.",
+              "දරුවා වාක්‍යයෙන් වාක්‍යය කියවයි; නොදන්නා වචනවල අර්ථය සොයයි.",
+              "කොමාවකදී කෙටි විරාමයක්ද පූර්ණ විරාමයකදී වාක්‍යය අවසන් කරද කියවීම පුහුණු කරයි."
+            ],
+            "worked_example": "“අද පාසලේ උත්සවයක් තිබුණි. ළමයි සතුටින් සහභාගී වූහ.” ප්‍රධාන අදහස: පාසලේ උත්සවයක් පැවැත්වීම.",
+            "guided_practice": [
+              "ඡේදයේ මාතෘකාව කුමක්ද?",
+              "කවුද සහභාගී වූයේ?",
+              "ප්‍රධාන අදහස කුමක්ද?"
+            ],
+            "independent_practice": [
+              "ඡේදයක් දෙවරක් කියවන්න.",
+              "එහි අලුත් වචන තුනක් ලියා අර්ථ සොයන්න.",
+              "ප්‍රධාන අදහස වාක්‍යයකින් ලියන්න."
+            ],
+            "formative_assessment": [
+              "ඡේදයේ ප්‍රධාන අදහස කියන්න.",
+              "පූර්ණ විරාමය ඇති තැන කියවීම නවත්වන්නේ ඇයි?"
+            ],
+            "remedial_support": "දිගු ඡේද වෙනුවට කෙටි වාක්‍ය භාවිත කර, ගුරුවරයා පසුපසින් කියවීමෙන් නැවත පුහුණු කරන්න.",
+            "teaching_approach": "I do → We do → You do",
+            "age_appropriate": true
+          }
         },
         {
           "id": "si-writing",
@@ -877,7 +946,41 @@
               "difficulty": "challenging",
               "type": "mcq"
             }
-          ]
+          ],
+          "lesson_plan": {
+            "status": "teacher_authored_learning_sequence_pending_official_teacher_guide_validation",
+            "source_alignment": "Use the applicable NIE Grade 5 syllabus and Teacher Guide; this teaching sequence is original pedagogy, not copied official text.",
+            "objectives": [
+              "වචන අතර නිවැරදි පරතරය තැබීම",
+              "අක්ෂර වින්‍යාසය හා විරාම ලකුණු නිවැරදිව භාවිතය",
+              "මාතෘකාවකට අදාළ සරල වාක්‍ය ලිවීම"
+            ],
+            "prior_knowledge": [
+              "ඔබේ පාසලේ නම සහ ඔබ කැමති දෙයක් වාචිකව කියන්න."
+            ],
+            "teacher_explanation": [
+              "මාතෘකාවට අදාළ අදහස් මුලින් වචන ලෙස එකතු කරන්න.",
+              "එක් අදහසක් එක් සම්පූර්ණ වාක්‍යයක් බවට පත් කරන්න.",
+              "වචන අතර ඉඩ තබා, වාක්‍ය අවසානයේ සුදුසු විරාම ලකුණ යොදන්න.",
+              "අවසානයේ අක්ෂර වින්‍යාසය නැවත පරීක්ෂා කරන්න."
+            ],
+            "worked_example": "“මගේ පාසල ලස්සනයි. එහි ගස් බොහෝ ඇත.” යනුවෙන් අදහස් දෙක වාක්‍ය දෙකකට ලියන්න.",
+            "guided_practice": [
+              "“මගේ පාසල” ගැන වචන තුනක් තෝරන්න.",
+              "එම වචන භාවිතයෙන් වාක්‍ය දෙකක් ලියන්න."
+            ],
+            "independent_practice": [
+              "“මගේ පාසල” යන මාතෘකාව යටතේ වාක්‍ය පහක් ලියන්න.",
+              "වචන අතර පරතරය සහ විරාම ලකුණු පරීක්ෂා කරන්න."
+            ],
+            "formative_assessment": [
+              "වාක්‍යයක මුල සහ අවසානයේ තිබිය යුතු දේ මොනවාද?",
+              "ඔබ ලියූ වාක්‍ය දෙකක් නැවත කියවන්න."
+            ],
+            "remedial_support": "මුලින් වචන කාඩ්පත් ගළපා වාක්‍ය සාදා, පසුව ඒවා පොතේ ලියන්න.",
+            "teaching_approach": "I do → We do → You do",
+            "age_appropriate": true
+          }
         }
       ]
     },
@@ -1027,7 +1130,42 @@
               "difficulty": "challenging",
               "type": "mcq"
             }
-          ]
+          ],
+          "lesson_plan": {
+            "status": "teacher_authored_learning_sequence_pending_official_teacher_guide_validation",
+            "source_alignment": "Use the applicable NIE Grade 5 syllabus and Teacher Guide; this teaching sequence is original pedagogy, not copied official text.",
+            "objectives": [
+              "ස්ථාන අගයන් හඳුනාගැනීම",
+              "ඉලක්කම් හතරක් දක්වා සංඛ්‍යා සිරස්ව එකතු කිරීම",
+              "ඉදිරියට ගෙන යාම අවශ්‍ය විට නිවැරදිව භාවිත කිරීම"
+            ],
+            "prior_knowledge": [
+              "එකක, දහයක, සියයක සහ දහස්ථාන හඳුනාගන්න."
+            ],
+            "teacher_explanation": [
+              "සංඛ්‍යා දෙකේ එකක, දහයක, සියයක සහ දහස්ථාන එකිනෙකට යටින් ලියන්න.",
+              "එකක ස්ථානයෙන් ආරම්භ කර වමට යන්න.",
+              "එකතුව 9ට වැඩි නම් දහයක් ඉදිරියට ගෙන ඊළඟ ස්ථානයට එකතු කරන්න.",
+              "අවසානයේ පිළිතුර ආසන්න අගයකින් පරීක්ෂා කරන්න."
+            ],
+            "worked_example": "234 + 125: එකක 4+5=9; දහය 3+2=5; සියය 2+1=3. පිළිතුර 359.",
+            "guided_practice": [
+              "123 + 214 ගණනය කරන්න.",
+              "268 + 145 හි එකක ස්ථානයෙන් ඉදිරියට ගෙන යාම පෙන්වන්න."
+            ],
+            "independent_practice": [
+              "345 + 123",
+              "478 + 256",
+              "1,245 + 630 ගණනය කර පිළිතුරු පරීක්ෂා කරන්න."
+            ],
+            "formative_assessment": [
+              "ස්ථාන අගයන් සිරස්ව ලියන්නේ ඇයි?",
+              "එකක ස්ථානයේ එකතුව 12 නම් කරන්නේ කුමක්ද?"
+            ],
+            "remedial_support": "දහයේ මිටි සහ එකක කූරු වැනි ද්‍රව්‍ය භාවිතයෙන් එකතු කිරීම නැවත පෙන්වන්න.",
+            "teaching_approach": "I do → We do → You do",
+            "age_appropriate": true
+          }
         },
         {
           "id": "ma-numberline",
@@ -1170,7 +1308,40 @@
               "difficulty": "challenging",
               "type": "mcq"
             }
-          ]
+          ],
+          "lesson_plan": {
+            "status": "teacher_authored_learning_sequence_pending_official_teacher_guide_validation",
+            "source_alignment": "Use the applicable NIE Grade 5 syllabus and Teacher Guide; this teaching sequence is original pedagogy, not copied official text.",
+            "objectives": [
+              "අනුපිළිවෙළේ අනුයාත සංඛ්‍යා අතර වෙනස සොයාගැනීම",
+              "එකතු වන හෝ අඩු වන නියමය හඳුනාගැනීම",
+              "නියමය භාවිත කර ඊළඟ පද සොයාගැනීම"
+            ],
+            "prior_knowledge": [
+              "2, 4, 6 යන සංඛ්‍යා අතර වෙනස කුමක්ද?"
+            ],
+            "teacher_explanation": [
+              "සංඛ්‍යා දෙක බැගින් සසඳන්න.",
+              "ඊළඟ සංඛ්‍යාව ලබාගැනීමට එකතු කරන හෝ අඩු කරන ප්‍රමාණය සොයන්න.",
+              "එම නියමය සියලු පියවරවලට ගැළපේද පරීක්ෂා කරන්න."
+            ],
+            "worked_example": "5, 10, 15, 20: සෑම පියවරකම 5 එකතු වේ. ඊළඟ පද 25, 30.",
+            "guided_practice": [
+              "3, 6, 9, 12, __",
+              "20, 18, 16, __"
+            ],
+            "independent_practice": [
+              "4, 8, 12, __, __",
+              "50, 45, 40, __, __ රටා සම්පූර්ණ කර නියමය ලියන්න."
+            ],
+            "formative_assessment": [
+              "5, 10, 15, 20 හි නියමය කුමක්ද?",
+              "12, 10, 8, __ හි ඊළඟ පදය කුමක්ද?"
+            ],
+            "remedial_support": "සංඛ්‍යා රේඛාවක් ඇඳ සෑම පියවරකම ඉදිරියට හෝ පසුපසට පැනීමෙන් රටාව දෘශ්‍යමාන කරන්න.",
+            "teaching_approach": "I do → We do → You do",
+            "age_appropriate": true
+          }
         }
       ]
     },
@@ -1320,7 +1491,40 @@
               "difficulty": "challenging",
               "type": "mcq"
             }
-          ]
+          ],
+          "lesson_plan": {
+            "status": "teacher_authored_learning_sequence_pending_official_teacher_guide_validation",
+            "source_alignment": "Use the applicable NIE Grade 5 syllabus and Teacher Guide; this teaching sequence is original pedagogy, not copied official text.",
+            "objectives": [
+              "ජීවී හා අජීවී දේ වෙන්කර හඳුනාගැනීම",
+              "ජීවීන්ගේ පොදු ලක්ෂණ කිහිපයක් විස්තර කිරීම",
+              "පරිසරයෙන් උදාහරණ එකතු කර කාණ්ඩ කිරීම"
+            ],
+            "prior_knowledge": [
+              "ඔබ අවට දකින දේවල් පහක් නම් කරන්න."
+            ],
+            "teacher_explanation": [
+              "ගසක්, බල්ලෙක් සහ ගලක් නිරීක්ෂණය කරන්න.",
+              "වර්ධනය, ආහාර/ජල අවශ්‍යතාව සහ ප්‍රජනනය වැනි ජීව ලක්ෂණ සාකච්ඡා කරන්න.",
+              "නිරීක්ෂණය කළ දේ ජීවී සහ අජීවී ලෙස වගුවකට දමන්න."
+            ],
+            "worked_example": "ගස – ජීවී; ගල – අජීවී. ගස වර්ධනය වේ; ගල ජීවියෙකු නොවේ.",
+            "guided_practice": [
+              "මාළුවා, පුටුව, මල් පැළය, බෝලය කාණ්ඩ කරන්න.",
+              "තෝරාගත් පිළිතුරට හේතුව කියන්න."
+            ],
+            "independent_practice": [
+              "ගෙදර හෝ පාසලේ ජීවී දේ 5ක් සහ අජීවී දේ 5ක් සටහන් කරන්න.",
+              "එක් එක් කාණ්ඩයට පොදු ලක්ෂණ දෙකක් ලියන්න."
+            ],
+            "formative_assessment": [
+              "ජීවියෙකුගේ ලක්ෂණ දෙකක් කියන්න.",
+              "ගලක් අජීවී වන්නේ ඇයි?"
+            ],
+            "remedial_support": "සැබෑ වස්තු හෝ රූප කාඩ්පත් යොදාගෙන දරුවාට වර්ග දෙකකට වෙන්කරන්න.",
+            "teaching_approach": "I do → We do → You do",
+            "age_appropriate": true
+          }
         },
         {
           "id": "env-health",
@@ -1463,7 +1667,40 @@
               "difficulty": "challenging",
               "type": "mcq"
             }
-          ]
+          ],
+          "lesson_plan": {
+            "status": "teacher_authored_learning_sequence_pending_official_teacher_guide_validation",
+            "source_alignment": "Use the applicable NIE Grade 5 syllabus and Teacher Guide; this teaching sequence is original pedagogy, not copied official text.",
+            "objectives": [
+              "දෛනික සනීපාරක්ෂක පුරුදු හඳුනාගැනීම",
+              "ආරක්ෂිත ජලය සහ සමබර ආහාරයේ වැදගත්කම පැහැදිලි කිරීම",
+              "තම සෞඛ්‍යයට හිතකර පුරුදු තෝරාගැනීම"
+            ],
+            "prior_knowledge": [
+              "ආහාරයට පෙර ඔබ කරන දේ කුමක්ද?"
+            ],
+            "teacher_explanation": [
+              "අත් සෝදන නිවැරදි අවස්ථා සාකච්ඡා කරන්න.",
+              "පිරිසිදු ජලය, විවිධ ආහාර කාණ්ඩ සහ නින්දේ වැදගත්කම පැහැදිලි කරන්න.",
+              "හොඳ පුරුදු සහ අහිතකර පුරුදු වෙන්කරන්න."
+            ],
+            "worked_example": "ආහාරයට පෙර සබන් හා ජලයෙන් අත් සේදීම රෝගකාරක පැතිරීම අඩු කරයි.",
+            "guided_practice": [
+              "දිනපතා අනුගමනය කරන හොඳ පුරුදු තුනක් තෝරන්න.",
+              "අපිරිසිදු ජලය පානය කිරීමෙන් ඇතිවිය හැකි අවදානමක් කියන්න."
+            ],
+            "independent_practice": [
+              "දින 3ක සෞඛ්‍ය පුරුදු සටහනක් තබන්න.",
+              "සමබර ආහාර වේලක උදාහරණයක් අඳින්න."
+            ],
+            "formative_assessment": [
+              "අත් සේදිය යුතු අවස්ථා දෙකක් කියන්න.",
+              "ආරක්ෂිත ජලය වැදගත් ඇයි?"
+            ],
+            "remedial_support": "රූප කාඩ්පත් යොදා හොඳ/නරක පුරුදු වෙන්කර, එක් හොඳ පුරුද්දක් දිනපතා පුහුණු කරන්න.",
+            "teaching_approach": "I do → We do → You do",
+            "age_appropriate": true
+          }
         }
       ],
       "description": "පරිසර අධ්‍යයනය හා දෛනික ජීවිත ක්‍රියාකාරකම්"
@@ -1614,7 +1851,40 @@
               "difficulty": "challenging",
               "type": "mcq"
             }
-          ]
+          ],
+          "lesson_plan": {
+            "status": "teacher_authored_learning_sequence_pending_official_teacher_guide_validation",
+            "source_alignment": "Use the applicable NIE Grade 5 syllabus and Teacher Guide; this teaching sequence is original pedagogy, not copied official text.",
+            "objectives": [
+              "දෛනික ආචාර වචන භාවිත කිරීම",
+              "තමන්ගේ නම සරල වාක්‍යයකින් හඳුන්වාදීම",
+              "සරල ප්‍රශ්නයකට ආචාරශීලීව පිළිතුරු දීම"
+            ],
+            "prior_knowledge": [
+              "How do you greet your teacher in the morning?"
+            ],
+            "teacher_explanation": [
+              "Teacher models: Good morning, Hello, How are you?",
+              "Students repeat with clear pronunciation and suitable gestures.",
+              "Model a short introduction using My name is ..."
+            ],
+            "worked_example": "A: Good morning. B: Good morning. A: What is your name? B: My name is Nimal.",
+            "guided_practice": [
+              "Pair practice: greet a friend.",
+              "Ask and answer: What is your name? How are you?"
+            ],
+            "independent_practice": [
+              "Write three sentences introducing yourself.",
+              "Practise the dialogue with a family member."
+            ],
+            "formative_assessment": [
+              "Complete: My name ___ Amal.",
+              "Choose a suitable morning greeting."
+            ],
+            "remedial_support": "Use picture prompts and repeat one short dialogue at a time.",
+            "teaching_approach": "I do → We do → You do",
+            "age_appropriate": true
+          }
         },
         {
           "id": "en-nouns",
@@ -1757,7 +2027,40 @@
               "difficulty": "challenging",
               "type": "mcq"
             }
-          ]
+          ],
+          "lesson_plan": {
+            "status": "teacher_authored_learning_sequence_pending_official_teacher_guide_validation",
+            "source_alignment": "Use the applicable NIE Grade 5 syllabus and Teacher Guide; this teaching sequence is original pedagogy, not copied official text.",
+            "objectives": [
+              "පුද්ගල, ස්ථාන, සතුන් සහ දේ නම් කරන වචන හඳුනාගැනීම",
+              "සරල වාක්‍යයක නාම පදය හඳුනාගැනීම",
+              "තම වටපිටාවේ නාම පද ලැයිස්තුගත කිරීම"
+            ],
+            "prior_knowledge": [
+              "Name three things you can see in your classroom."
+            ],
+            "teacher_explanation": [
+              "Explain that a noun names a person, place, animal or thing.",
+              "Show picture cards: teacher, school, dog, book.",
+              "Read a short sentence and identify the naming word."
+            ],
+            "worked_example": "The dog runs. “Dog” is a noun because it names an animal.",
+            "guided_practice": [
+              "Find the noun: The girl reads a book.",
+              "Sort: teacher, garden, cat, pencil into the four groups."
+            ],
+            "independent_practice": [
+              "Write five nouns seen at home or school.",
+              "Write three short sentences and underline the nouns."
+            ],
+            "formative_assessment": [
+              "What is a noun?",
+              "Find the noun in: The bird sings."
+            ],
+            "remedial_support": "Use familiar objects and picture cards; name, point, then write each noun.",
+            "teaching_approach": "I do → We do → You do",
+            "age_appropriate": true
+          }
         }
       ]
     },
@@ -1913,7 +2216,40 @@
               "difficulty": "challenging",
               "type": "mcq"
             }
-          ]
+          ],
+          "lesson_plan": {
+            "status": "teacher_authored_learning_sequence_pending_official_teacher_guide_validation",
+            "source_alignment": "Use the applicable NIE Grade 5 syllabus and Teacher Guide; this teaching sequence is original pedagogy, not copied official text.",
+            "objectives": [
+              "සරල දෙමළ ආචාර වචන හඳුනාගැනීම",
+              "දෛනික අවස්ථාවක වචන භාවිත කිරීම",
+              "දෙමළ වචනය, උච්චාරණය සහ සිංහල අර්ථය සම්බන්ධ කිරීම"
+            ],
+            "prior_knowledge": [
+              "ඔබ දන්නා දෙමළ ආචාර වචනයක් තිබේද?"
+            ],
+            "teacher_explanation": [
+              "வணக்கம் (Vanakkam) – ආයුබෝවන් යනුවෙන් හඳුන්වා දෙන්න.",
+              "ගුරුවරයා උච්චාරණය කර දරුවාට සෙමින් නැවත කියවන්න.",
+              "நன்றி (Nandri) – ස්තුතියි යන්න අවස්ථාවකට සම්බන්ධ කරන්න."
+            ],
+            "worked_example": "A: வணக்கம். B: வணக்கம். A: நன்றி. – ස්තුතියි.",
+            "guided_practice": [
+              "වචනය සහ සිංහල අර්ථය ගළපන්න.",
+              "දෙදෙනෙකු ලෙස ආචාර සංවාදය පුහුණු වන්න."
+            ],
+            "independent_practice": [
+              "වචන තුනක් දෙමළ අකුරින් සහ සිංහල අර්ථයෙන් ලියන්න.",
+              "ගෙදර කෙනෙකු සමඟ කෙටි සංවාදයක් කරන්න."
+            ],
+            "formative_assessment": [
+              "வணக்கம் යන්නෙහි අර්ථය කුමක්ද?",
+              "நன்றி භාවිත කරන්නේ කවදාද?"
+            ],
+            "remedial_support": "ශබ්දය අසා නැවත කියවීම, පින්තූර සහ වචන කාඩ්පත් භාවිතයෙන් පුහුණු කරන්න.",
+            "teaching_approach": "I do → We do → You do",
+            "age_appropriate": true
+          }
         }
       ]
     },
@@ -2060,5 +2396,20 @@
       "Co-Curricular Activities"
     ],
     "source_url": "https://educationforum.lk/wp-content/uploads/2025/07/MoE_2025_Reforms.pdf"
+  },
+  "learning_model": {
+    "name": "Teacher-led gradual release",
+    "sequence": [
+      "පෙර දැනුම",
+      "ඉගෙනුම් අරමුණු",
+      "ගුරුවරයා පෙන්වා දෙයි",
+      "එකට පුහුණු වෙමු",
+      "දරුවා තනිව කරයි",
+      "ක්ෂණික ඇගයීම",
+      "අවශ්‍ය නම් නැවත ඉගැන්වීම",
+      "පාඩම සාරාංශය"
+    ],
+    "assessment": "Do not mark a lesson mastered solely from one MCQ; use explanation, activity and independent practice.",
+    "content_status": "teacher_sequences_added_to_current_seed_lessons_full_nie_transcription_pending"
   }
 }
