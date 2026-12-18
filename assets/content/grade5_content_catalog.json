@@ -2,66 +2,251 @@
   "product": "TECNO GRADE 5 MASTER",
   "grade": 5,
   "medium": "si",
-  "content_status": "catalog_foundation_only",
-  "curriculum_note": "As at 2026, the 2026 curriculum reform rollout starts with Grades 1 and 6; Grade 5 remains on the existing curriculum during this rollout. Confirm the applicable NIE syllabus and term materials before authoring each lesson.",
+  "content_status": "official_source_mapping_in_progress",
+  "curriculum_note": "The NIE Learning Lost Recovery resources are targeted recovery materials, not a substitute for the complete current Grade 5 syllabus or complete teacher guides. Use them as verified supplementary/term references only. Each authored lesson must be checked against the applicable official syllabus and teacher guide before being marked complete.",
   "learning_areas": [
     {
       "id": "sinhala",
       "name_si": "සිංහල",
-      "status": "scope_to_verify",
-      "terms": []
+      "status": "official_sources_mapped_content_not_yet_complete",
+      "terms": [
+        {
+          "term": 1,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 2,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 3,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        }
+      ],
+      "official_references": [
+        {
+          "term": 1,
+          "title": "Grade 5 Sinhala learning outcomes and content",
+          "url": "https://nie.lk/pdffiles/llossr/sNIE%20RECP%20G05T1%20AllSubjects.pdf",
+          "verified": "NIE Grade 5 Sinhala medium document"
+        }
+      ]
     },
     {
       "id": "mathematics",
       "name_si": "ගණිතය",
-      "status": "scope_to_verify",
-      "terms": []
+      "status": "official_sources_mapped_content_not_yet_complete",
+      "terms": [
+        {
+          "term": 1,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 2,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 3,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        }
+      ],
+      "official_references": [
+        {
+          "term": 1,
+          "title": "Grade 5 Mathematics – Term 1 recovery plan",
+          "url": "https://nie.lk/pdffiles/llossr/tNIE%20RECP%20G05T1%20Mathematics.pdf",
+          "verified": "NIE page 1–8; 2022 recovery plan"
+        },
+        {
+          "term": 2,
+          "title": "Grade 5 Mathematics – Term 2 recovery plan",
+          "url": "https://nie.lk/pdffiles/llossr3/NIE%20RECP%20%E0%AE%95%E0%AE%A3%E0%AE%BF%E0%AE%A4%E0%AE%AE%E0%AF%8D%20G5%20T2%20T.pdf",
+          "verified": "NIE listing; Tamil-medium PDF"
+        }
+      ]
     },
     {
       "id": "environment",
       "name_si": "පරිසරය",
-      "status": "scope_to_verify",
-      "terms": []
+      "status": "official_sources_mapped_content_not_yet_complete",
+      "terms": [
+        {
+          "term": 1,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 2,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 3,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        }
+      ],
+      "official_references": [
+        {
+          "term": 1,
+          "title": "Grade 5 Environment Related Activities – Term 1 recovery plan",
+          "url": "https://nie.lk/pdffiles/llossr/tNIE%20RECP%20G05T1%20Envoranment%20Related%20Activities.pdf",
+          "verified": "NIE page 1–10; 2022 recovery plan"
+        },
+        {
+          "term": 2,
+          "title": "Grade 5 Environment Related Activities – Term 2 recovery plan",
+          "url": "https://nie.lk/pdffiles/llossr3/NIE%20RECP%20%E0%AE%9A%E0%AF%81%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AE%BE%E0%AE%9F%E0%AE%B2%E0%AF%8D%20சார்ந்த%20செயற்பாடுகள்%20G5%20T2%20T.pdf",
+          "verified": "NIE listing; PDF link identified; text extraction pending"
+        }
+      ]
     },
     {
       "id": "english",
       "name_si": "ඉංග්‍රීසි",
-      "status": "scope_to_verify",
-      "terms": []
+      "status": "official_sources_mapped_content_not_yet_complete",
+      "terms": [
+        {
+          "term": 1,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 2,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 3,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        }
+      ],
+      "official_references": [
+        {
+          "term": 1,
+          "title": "Grade 5 English learning outcomes",
+          "url": "https://nie.lk/llossrec3",
+          "verified": "NIE recovery list; exact Grade 5 English resource link requires extraction"
+        }
+      ]
     },
     {
       "id": "buddhism",
       "name_si": "බුද්ධ ධර්මය",
-      "status": "scope_to_verify",
-      "terms": []
+      "status": "official_sources_mapped_content_not_yet_complete",
+      "terms": [
+        {
+          "term": 1,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 2,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 3,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        }
+      ],
+      "official_references": [
+        {
+          "term": 1,
+          "title": "Grade 5 Buddhism learning recovery",
+          "url": "https://nie.lk/lostrecovers2",
+          "verified": "NIE recovery collection lists primary Grade 5 Buddhism; exact PDF link pending"
+        }
+      ]
     },
     {
       "id": "tamil",
       "name_si": "දෙමළ",
-      "status": "scope_to_verify",
-      "terms": []
+      "status": "official_sources_mapped_content_not_yet_complete",
+      "terms": [
+        {
+          "term": 1,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 2,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        },
+        {
+          "term": 3,
+          "status": "not_yet_transcribed",
+          "lessons": []
+        }
+      ],
+      "official_references": [
+        {
+          "term": 1,
+          "title": "Tamil Grade 5 – Term 1 recovery plan",
+          "url": "https://nie.lk/llossrec3",
+          "verified": "NIE listing confirmed"
+        },
+        {
+          "term": 2,
+          "title": "Tamil Grade 5 – Term 2 recovery plan",
+          "url": "https://nie.lk/pdffiles/llossr3/NIE%20RECP%20%E0%AE%A4%E0%AE%AE%E0%AE%BF%E0%AE%B4%E0%AF%8D%20G5%20T2%20T.pdf",
+          "verified": "NIE PDF identified"
+        }
+      ]
+    },
+    {
+      "id": "general-ability",
+      "name_si": "සාමාන්‍ය හැකියාව – ශිෂ්‍යත්ව පුහුණුව",
+      "status": "supplementary_exam_practice_not_curriculum_subject",
+      "terms": [],
+      "official_references": [
+        {
+          "title": "Department of Examinations",
+          "url": "https://www.doenets.lk/evaluationreports",
+          "verified": "Use for official exam notices and evaluation information"
+        }
+      ]
     }
   ],
   "official_nie_resources": [
     {
+      "title": "NIE Teachers' Guide selector",
+      "url": "https://www.nie.lk/seletguide",
+      "scope": "official teacher guides; select Sinhala medium and Grade 5"
+    },
+    {
       "title": "NIE Select Syllabi",
-      "url": "https://www.nie.lk/selesyll"
+      "url": "https://www.nie.lk/selesyll",
+      "scope": "official syllabus selector"
     },
     {
-      "title": "NIE Learning Outcomes Based Sequence – Grade 5",
-      "url": "https://nie.lk/llossrec2"
+      "title": "NIE Grade 5 Learning Lost Recovery list",
+      "url": "https://nie.lk/llossrec3",
+      "scope": "2022 learning recovery resources; not full syllabus"
     },
     {
-      "title": "NIE Grade 5 Sinhala learning outcomes and content",
-      "url": "https://nie.lk/pdffiles/llossr/sNIE%20RECP%20G05T1%20AllSubjects.pdf"
+      "title": "NIE Grade 5 Sinhala learning outcomes",
+      "url": "https://nie.lk/pdffiles/llossr/sNIE%20RECP%20G05T1%20AllSubjects.pdf",
+      "scope": "Grade 5 Sinhala-medium term 1 recovery outcomes"
     }
   ],
   "content_rules": [
-    "Do not invent or guess official syllabus units, lesson titles, learning outcomes or textbook page references.",
-    "Store source title, URL, term, subject and verification status for every lesson.",
-    "Write original explanations and practice questions; do not reproduce copyrighted textbook chapters.",
-    "Keep content bundled locally so lessons and question practice work offline.",
-    "Mark draft content as draft until reviewed against the official NIE source."
+    "Do not label NIE learning-loss recovery plans as the complete syllabus.",
+    "Do not invent lesson titles, term units, competency levels or textbook page references.",
+    "For every lesson store subject, term, lesson order, competency, learning outcomes, teacher guide source URL, source page, verification status and reviewer status.",
+    "Write original child-friendly explanations and questions; do not reproduce copyrighted textbook chapters.",
+    "Every lesson must include explanation, worked examples, visual/activity idea, guided practice, independent practice, answer explanations and review quiz.",
+    "Only publish A4 paper generation from reviewed questions; maintain separate question paper and answer key.",
+    "Bundle verified lesson data locally for offline use."
   ],
   "lessons": [],
   "question_sets": []
