@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+const Color navy = Color(0xFF102A56);
+
 void main() => runApp(const TecnoGrade5App());
 
 class TecnoGrade5App extends StatelessWidget {
