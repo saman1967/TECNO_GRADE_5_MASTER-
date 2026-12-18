@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'services/lesson_paper_service.dart';
 
 const Color navy = Color(0xFF102A56);
 const Color blue = Color(0xFF1769AA);
@@ -14,7 +15,7 @@ class TecnoGrade5App extends StatelessWidget {
     title: 'TECNO GRADE 5 MASTER',
     debugShowCheckedModeBanner: false,
     theme: ThemeData(useMaterial3: true, colorScheme: ColorScheme.fromSeed(seedColor: blue),
-      scaffoldBackgroundColor: const Color(0xFFF7F9FC)),
+      scaffoldBackgroundColor: const Color(0xFFF7F9FC), appBarTheme: const AppBarTheme(backgroundColor: navy, foregroundColor: Colors.white)),
     home: const StudentDashboard(),
   );
 }
@@ -48,10 +49,11 @@ class _StudentDashboardState extends State<StudentDashboard> {
         if (snapshot.connectionState != ConnectionState.done) return const Center(child: CircularProgressIndicator());
         if (snapshot.hasError || !snapshot.hasData) return Center(child: Text('පාඩම් දත්ත විවෘත කළ නොහැක: ${snapshot.error}'));
         final subjects = (snapshot.data!['subjects'] as List).cast<Map<String, dynamic>>();
+        const subjectOrder = ['general-ability','sinhala','mathematics','environment','english','second-language','religion'];
+        subjects.sort((a,b) => subjectOrder.indexOf(a['id']).compareTo(subjectOrder.indexOf(b['id'])));
         return LayoutBuilder(builder: (context, constraints) {
           final columns = constraints.maxWidth > 850 ? 3 : constraints.maxWidth > 560 ? 2 : 1;
-          return SingleChildScrollView(padding: const EdgeInsets.all(18), child: Center(
-            child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1100), child: Column(
+          return SingleChildScrollView(padding: const EdgeInsets.all(18), child: Align(alignment: Alignment.topLeft, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1100), child: Column(
               crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Container(width: double.infinity, padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(gradient: const LinearGradient(colors: [navy, blue]), borderRadius: BorderRadius.circular(22)),
@@ -74,18 +76,18 @@ class _StudentDashboardState extends State<StudentDashboard> {
                     final subject = subjects[index];
                     final lessons = (subject['lessons'] as List);
                     final ready = lessons.isNotEmpty;
-                    return Card(child: InkWell(borderRadius: BorderRadius.circular(16),
+                    return Card(color: navy, child: InkWell(borderRadius: BorderRadius.circular(16),
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => subject['id'] == 'religion' ? ReligionTracksPage(tracks: (snapshot.data!['religion_tracks'] as List).cast<Map<String, dynamic>>()) : SubjectPage(subject: subject))),
                       child: Padding(padding: const EdgeInsets.all(14), child: Row(children: [
-                        Icon(_subjectIcon(subject['id'] as String), color: blue, size: 30),
+                        Icon(_subjectIcon(subject['id'] as String), color: Colors.white, size: 30),
                         const SizedBox(width: 12),
                         Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text(subject['title'] as String, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                          Text(subject['title'] as String, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.white)),
                           const SizedBox(height: 5),
                           Text(ready ? '${lessons.length} පාඩම් සූදානම්' : 'පාඩම් දත්ත සකස් වෙමින් පවතී',
-                            style: TextStyle(fontSize: 11, color: ready ? Colors.green.shade700 : Colors.black54)),
+                            style: const TextStyle(fontSize: 11, color: Colors.white70)),
                         ])),
-                        const Icon(Icons.chevron_right, color: Colors.black45),
+                        const Icon(Icons.chevron_right, color: Colors.white),
                       ]))));
                   }),
                 const SizedBox(height: 18),
@@ -180,24 +182,88 @@ class LessonPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final points = (lesson['content'] as List).cast<String>();
+    final questions = (lesson['questions'] as List).cast<Map<String,dynamic>>();
     return Scaffold(
-      appBar: AppBar(backgroundColor: navy, foregroundColor: Colors.white, title: const Text('පාඩම')),
+      appBar: AppBar(title: const Text('පාඩම')),
       body: ListView(padding: const EdgeInsets.all(18), children: [
         Text(lesson['title'] as String, style: const TextStyle(fontSize: 23, fontWeight: FontWeight.bold, color: navy)),
-        const SizedBox(height: 16),
-        const Text('අද ඉගෙනගනිමු', style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
-        ...points.map((p) => Card(child: Padding(padding: const EdgeInsets.all(14), child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Icon(Icons.check_circle, color: Colors.green), const SizedBox(width: 10), Expanded(child: Text(p, style: const TextStyle(fontSize: 15))),
+        Text(lesson['summary'] as String, style: const TextStyle(color: Colors.black54)),
+        const SizedBox(height: 18),
+        const Text('පාඩමේ අන්තර්ගතය', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: navy)),
+        const SizedBox(height: 8),
+        ...points.asMap().entries.map((e) => Card(child: Padding(padding: const EdgeInsets.all(14), child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          CircleAvatar(radius: 13, backgroundColor: const Color(0xFFE6F0FA), child: Text('${e.key+1}', style: const TextStyle(color: navy, fontSize: 12))),
+          const SizedBox(width: 10), Expanded(child: Text(e.value, style: const TextStyle(fontSize: 15))),
         ])))),
-        const SizedBox(height: 12),
+        const SizedBox(height: 14),
         Card(color: const Color(0xFFEAF3FC), child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('පුහුණු ක්‍රියාකාරකම', style: TextStyle(fontWeight: FontWeight.bold, color: navy)),
           const SizedBox(height: 8), Text(lesson['activity'] as String),
         ]))),
         const SizedBox(height: 18),
         FilledButton.icon(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => QuizPage(lesson: lesson))),
-          icon: const Icon(Icons.quiz), label: Text('ප්‍රශ්න පුහුණුව ආරම්භ කරන්න (${(lesson['questions'] as List).length})')),
+          icon: const Icon(Icons.quiz), label: Text('ප්‍රශ්න පුහුණුව (${questions.length})')),
+        const SizedBox(height: 10),
+        OutlinedButton.icon(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => PaperGeneratorPage(lesson: lesson))),
+          icon: const Icon(Icons.description), label: const Text('මෙම පාඩමට ප්‍රශ්න පත්‍රයක් සාදන්න')),
+      ]),
+    );
+  }
+}
+
+class PaperGeneratorPage extends StatefulWidget {
+  final Map<String,dynamic> lesson;
+  const PaperGeneratorPage({super.key, required this.lesson});
+  @override
+  State<PaperGeneratorPage> createState() => _PaperGeneratorPageState();
+}
+
+class _PaperGeneratorPageState extends State<PaperGeneratorPage> {
+  int count = 10;
+  int seed = 1;
+  late List<Map<String,dynamic>> paper;
+  bool busy = false;
+
+  @override
+  void initState() { super.initState(); _generate(); }
+  void _generate() {
+    final total = (widget.lesson['questions'] as List).length;
+    paper = LessonPaperService.generate(widget.lesson, count: count.clamp(1,total), seed: seed);
+  }
+  Future<void> _run(Future<void> Function() action) async {
+    setState(() => busy = true);
+    try { await action(); }
+    finally { if (mounted) setState(() => busy = false); }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final total = (widget.lesson['questions'] as List).length;
+    return Scaffold(
+      appBar: AppBar(title: const Text('ප්‍රශ්න පත්‍ර නිර්මාණය')),
+      body: ListView(padding: const EdgeInsets.all(18), children: [
+        Text(widget.lesson['title'] as String, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.bold, color: navy)),
+        const SizedBox(height: 8),
+        Text('ප්‍රශ්න ගණන: $count / $total'),
+        Slider(value: count.toDouble(), min: 1, max: total.toDouble(), divisions: total > 1 ? total-1 : null,
+          label: '$count', onChanged: (v) => setState(() { count=v.round(); _generate(); })),
+        FilledButton.icon(onPressed: () => setState(() { seed++; _generate(); }),
+          icon: const Icon(Icons.shuffle), label: const Text('අලුත් ප්‍රශ්න පත්‍රයක් සාදන්න')),
+        const SizedBox(height: 12),
+        ...paper.asMap().entries.map((e) => Card(child: Padding(padding: const EdgeInsets.all(12), child: Text('${e.key+1}. ${e.value['q']}')))),
+        const SizedBox(height: 14),
+        FilledButton.icon(onPressed: busy ? null : () => _run(() => LessonPaperService.printPaper(widget.lesson['title'], paper)),
+          icon: const Icon(Icons.print), label: const Text('A4 ප්‍රශ්න පත්‍රය Print කරන්න')),
+        OutlinedButton.icon(onPressed: busy ? null : () => _run(() => LessonPaperService.printAnswers(widget.lesson['title'], paper)),
+          icon: const Icon(Icons.fact_check), label: const Text('වෙනම A4 Answer Sheet Print කරන්න')),
+        OutlinedButton.icon(onPressed: busy ? null : () => _run(() => LessonPaperService.sharePaper(widget.lesson['title'], paper, answers: false)),
+          icon: const Icon(Icons.share), label: const Text('WhatsApp / Share – ප්‍රශ්න පත්‍රය')),
+        OutlinedButton.icon(onPressed: busy ? null : () => _run(() => LessonPaperService.sharePaper(widget.lesson['title'], paper, answers: true)),
+          icon: const Icon(Icons.share), label: const Text('WhatsApp / Share – Answer Sheet')),
+        if (busy) const Center(child: Padding(padding: EdgeInsets.all(12), child: CircularProgressIndicator())),
+        const SizedBox(height: 8),
+        const Text('සටහන: Share බොත්තමෙන් Android/Windows share menu එක විවෘත වේ. WhatsApp තෝරා යැවිය හැක.', style: TextStyle(color: Colors.black54, fontSize: 12)),
       ]),
     );
   }
