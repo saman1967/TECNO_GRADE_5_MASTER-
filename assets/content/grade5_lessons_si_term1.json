@@ -442,7 +442,8 @@
             }
           ]
         }
-      ]
+      ],
+      "description": "ශිෂ්‍යත්ව I පත්‍රය – තර්කනය, නිරීක්ෂණය, රටා හා ගැටලු විසඳීම"
     },
     {
       "id": "sinhala",
@@ -1464,7 +1465,8 @@
             }
           ]
         }
-      ]
+      ],
+      "description": "පරිසර අධ්‍යයනය හා දෛනික ජීවිත ක්‍රියාකාරකම්"
     },
     {
       "id": "english",
@@ -1767,7 +1769,7 @@
     },
     {
       "id": "second-language",
-      "title": "දෙවන ජාතික භාෂාව",
+      "title": "දෙවන ජාතික භාෂාව (දෙමළ / සිංහල)",
       "status": "starter_lessons",
       "lessons": [
         {
@@ -1914,6 +1916,38 @@
           ]
         }
       ]
+    },
+    {
+      "id": "integrated-aesthetics",
+      "title": "සෞන්දර්ය අධ්‍යාපනය",
+      "description": "සංගීතය, නර්තනය, නාට්‍ය, චිත්‍ර හා අත්කම්",
+      "icon": "palette",
+      "lessons": [],
+      "content_status": "awaiting_official_grade5_guide_transcription"
+    },
+    {
+      "id": "health-physical-education",
+      "title": "සෞඛ්‍ය හා ශාරීරික අධ්‍යාපනය",
+      "description": "සෞඛ්‍ය පුරුදු, ශාරීරික ක්‍රියාකාරකම් හා ක්‍රීඩා",
+      "icon": "sports",
+      "lessons": [],
+      "content_status": "awaiting_official_grade5_guide_transcription"
+    },
+    {
+      "id": "co-curricular",
+      "title": "විෂය සමගාමී ක්‍රියාකාරකම්",
+      "description": "පාසල් සමාජ, නායකත්වය හා සහභාගීත්ව ක්‍රියාකාරකම්",
+      "icon": "groups",
+      "lessons": [],
+      "content_status": "awaiting_official_grade5_guide_transcription"
+    },
+    {
+      "id": "elementary-science",
+      "title": "මූලික විද්‍යාව හා තාක්ෂණය",
+      "description": "මූලික විද්‍යා සංකල්ප හා තාක්ෂණික කුසලතා",
+      "icon": "science",
+      "lessons": [],
+      "content_status": "awaiting_official_grade5_guide_transcription"
     }
   ],
   "religion_tracks": [
@@ -1972,8 +2006,8 @@
       "url": "https://e-thaksalawa.moe.gov.lk/lcms/mod/resource/view.php?id=39197&lang=si"
     }
   ],
-  "content_status": "partial_verified_scope_and_starter_lessons",
-  "note": "This is a starter learning dataset, not a complete Grade 5 syllabus. Complete lesson coverage must be populated term-by-term from the current NIE teacher guides and official school curriculum. Scholarship exam practice is organized separately by Paper I general ability and Paper II curriculum knowledge. Each current starter lesson now has an expanded practice set. These original practice items are drafts and require teacher review; this is not a complete official examination bank.",
+  "content_status": "all_primary_learning_areas_listed_content_transcription_pending",
+  "note": "All primary learning areas are now listed in the app. Empty subject sections are intentional placeholders until exact Grade 5 lesson units and learning outcomes are transcribed and verified against the applicable NIE Teacher Guide. Do not treat this list as completed lesson content.",
   "scholarship_exam": {
     "title": "ශිෂ්‍යත්ව විභාග පුහුණුව",
     "papers": [
@@ -2010,5 +2044,21 @@
     ],
     "note": "Paper coverage must be aligned to current Department of Examinations instructions and current NIE Grade 5 syllabus. Do not treat religion or second-language enrichment as separate guaranteed scholarship paper sections."
   },
-  "question_bank_status": "expanded_practice_draft"
+  "question_bank_status": "expanded_practice_draft",
+  "curriculum_structure": {
+    "basis": "Sri Lanka Ministry of Education / NIE primary curriculum structure",
+    "note": "The 2025 National Curriculum Framework material describes nine common primary learning areas. This is a curriculum-area navigation list, not a claim that all nine are separately examined in the Grade 5 Scholarship Examination. Scholarship practice remains a separate Paper I / Paper II preparation area. Verify the applicable school syllabus and transition year with NIE.",
+    "learning_areas": [
+      "Mother tongue",
+      "English Language",
+      "Second National Language",
+      "Mathematics",
+      "Religion and Value Education",
+      "Elementary Science and Environment Related Activities",
+      "Integrated Aesthetic Education",
+      "Health and Physical Education",
+      "Co-Curricular Activities"
+    ],
+    "source_url": "https://educationforum.lk/wp-content/uploads/2025/07/MoE_2025_Reforms.pdf"
+  }
 }
