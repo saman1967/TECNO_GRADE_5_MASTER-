@@ -63,6 +63,19 @@ class _StudentDashboardState extends State<StudentDashboard> {
                     Text('ශිෂ්‍යත්වයට අදත් සූදානම් වෙමු!', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
                     SizedBox(height: 8), Text('ඔබේ දැනුම දිනෙන් දින වැඩි කරගන්න.', style: TextStyle(color: Colors.white)),
                   ])),
+                const SizedBox(height: 18),
+                Wrap(spacing: 12, runSpacing: 12, children: [
+                  SizedBox(width: 260, child: FilledButton.icon(
+                    style: FilledButton.styleFrom(backgroundColor: blue, foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 18)),
+                    onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => DigitalTeacherPage(subjects: subjects))),
+                    icon: const Icon(Icons.smart_toy), label: const Text('AI / DIGITAL TEACHER'),
+                  )),
+                  SizedBox(width: 260, child: FilledButton.icon(
+                    style: FilledButton.styleFrom(backgroundColor: navy, foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 18)),
+                    onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => GlobalPaperSelectPage(subjects: subjects))),
+                    icon: const Icon(Icons.description), label: const Text('QUESTION PAPER GENERATOR'),
+                  )),
+                ]),
                 const SizedBox(height: 22),
                 const Text('විෂය අනුව පාඩම්', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: navy)),
                 const SizedBox(height: 5),
@@ -110,6 +123,72 @@ class _StudentDashboardState extends State<StudentDashboard> {
     'elementary-science' => Icons.science_rounded,
     _ => Icons.translate_rounded,
   };
+}
+
+class DigitalTeacherPage extends StatelessWidget {
+  final List<Map<String, dynamic>> subjects;
+  const DigitalTeacherPage({super.key, required this.subjects});
+
+  @override
+  Widget build(BuildContext context) {
+    final lessons = <Map<String, dynamic>>[];
+    for (final subject in subjects) {
+      for (final lesson in (subject['lessons'] as List? ?? const [])) {
+        lessons.add({...lesson as Map<String, dynamic>, '_subject': subject['title']});
+      }
+    }
+    return Scaffold(
+      appBar: AppBar(backgroundColor: navy, foregroundColor: Colors.white, title: const Text('Digital Teacher')),
+      body: ListView(padding: const EdgeInsets.all(16), children: [
+        Card(color: const Color(0xFFEAF3FC), child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: const [
+          Text('ගුරුවරයෙකු සමඟ පියවරෙන් පියවර ඉගෙනගනිමු', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: navy)),
+          SizedBox(height: 8),
+          Text('පාඩමක් තෝරන්න. ඉගෙනුම් අරමුණු, පෙර දැනුම, ගුරු පැහැදිලි කිරීම, උදාහරණ, පුහුණුව සහ නැවත ඉගැන්වීමේ කොටස් සමඟ ඉගෙනගන්න. මෙය දැනට Offline Digital Teacher ආකාරයයි; සජීවී AI සංවාදය තවම සම්බන්ධ කර නැත.'),
+        ]))),
+        const SizedBox(height: 10),
+        ...lessons.map((lesson) => Card(child: ListTile(
+          leading: const Icon(Icons.school, color: blue),
+          title: Text(lesson['title'] as String),
+          subtitle: Text(lesson['_subject'] as String),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => LessonPage(lesson: lesson))),
+        ))),
+      ]),
+    );
+  }
+}
+
+class GlobalPaperSelectPage extends StatelessWidget {
+  final List<Map<String, dynamic>> subjects;
+  const GlobalPaperSelectPage({super.key, required this.subjects});
+
+  @override
+  Widget build(BuildContext context) {
+    final lessons = <Map<String, dynamic>>[];
+    for (final subject in subjects) {
+      for (final lesson in (subject['lessons'] as List? ?? const [])) {
+        lessons.add({...lesson as Map<String, dynamic>, '_subject': subject['title']});
+      }
+    }
+    return Scaffold(
+      appBar: AppBar(backgroundColor: navy, foregroundColor: Colors.white, title: const Text('Question Paper Generator')),
+      body: lessons.isEmpty ? const Center(child: Text('ප්‍රශ්න සහිත පාඩම් තවම නැත.')) : ListView.separated(
+        padding: const EdgeInsets.all(16), itemCount: lessons.length,
+        separatorBuilder: (_, __) => const SizedBox(height: 8),
+        itemBuilder: (context, i) {
+          final lesson = lessons[i];
+          final count = (lesson['questions'] as List? ?? const []).length;
+          return Card(child: ListTile(
+            leading: const Icon(Icons.description, color: blue),
+            title: Text(lesson['title'] as String),
+            subtitle: Text("${lesson['_subject']} • ප්‍රශ්න $count"),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: count == 0 ? null : () => Navigator.push(context, MaterialPageRoute(builder: (_) => PaperGeneratorPage(lesson: lesson))),
+          ));
+        },
+      ),
+    );
+  }
 }
 
 class SubjectPage extends StatelessWidget {
