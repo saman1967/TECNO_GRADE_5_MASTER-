@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:typed_data';
 import 'package:flutter/services.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -22,18 +23,14 @@ class LessonPaperService {
     required bool answerSheet,
   }) async {
     final doc = pw.Document();
-    final fontData = await rootBundle.load('assets/fonts/NotoSansSinhala-Regular.ttf');
-    final font = pw.Font.ttf(fontData);
-    final boldData = await rootBundle.load('assets/fonts/NotoSansSinhala-Bold.ttf');
-    final bold = pw.Font.ttf(boldData);
     doc.addPage(pw.MultiPage(
       pageFormat: PdfPageFormat.a4,
       margin: const pw.EdgeInsets.all(34),
-      theme: pw.ThemeData.withFont(base: font, bold: bold),
+      
       build: (context) => [
-        pw.Text('TECNO GRADE 5 MASTER', style: pw.TextStyle(font: bold, fontSize: 16)),
+        pw.Text('TECNO GRADE 5 MASTER', style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold)),
         pw.SizedBox(height: 5),
-        pw.Text(title, style: pw.TextStyle(font: bold, fontSize: 15)),
+        pw.Text(title, style: pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold)),
         pw.SizedBox(height: 4),
         pw.Text('පාඩම: $lessonTitle'),
         pw.SizedBox(height: 12),
@@ -50,14 +47,14 @@ class LessonPaperService {
             final answer = a >= 0 && a < opts.length ? opts[a] : '—';
             return pw.Container(
               margin: const pw.EdgeInsets.only(bottom: 10),
-              child: pw.Text('${i + 1}. $answer', style: pw.TextStyle(font: bold)),
+              child: pw.Text('${i + 1}. $answer', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
             );
           }
           final opts = (q['options'] as List? ?? const []).cast<String>();
           return pw.Container(
             margin: const pw.EdgeInsets.only(bottom: 13),
             child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
-              pw.Text('${i + 1}. ${q['q']}', style: pw.TextStyle(font: bold)),
+              pw.Text('${i + 1}. ${q['q']}', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
               pw.SizedBox(height: 4),
               ...List.generate(opts.length, (j) =>
                 pw.Padding(padding: const pw.EdgeInsets.only(left: 12, top: 2),
