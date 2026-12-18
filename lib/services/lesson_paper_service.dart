@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:convert';
 import 'dart:typed_data';
 import 'package:flutter/services.dart';
 import 'package:pdf/pdf.dart';
@@ -23,10 +24,13 @@ class LessonPaperService {
     required bool answerSheet,
   }) async {
     final doc = pw.Document();
+    final fontText = await rootBundle.loadString('assets/fonts/NotoSansSinhala-Regular.ttf.b64');
+    final fontBytes = base64Decode(fontText.replaceAll(RegExp(r'\\s+'), ''));
+    final sinhalaFont = pw.Font.ttf(ByteData.sublistView(fontBytes));
     doc.addPage(pw.MultiPage(
       pageFormat: PdfPageFormat.a4,
       margin: const pw.EdgeInsets.all(34),
-      
+      theme: pw.ThemeData.withFont(base: sinhalaFont, bold: sinhalaFont),
       build: (context) => [
         pw.Text('TECNO GRADE 5 MASTER', style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold)),
         pw.SizedBox(height: 5),
