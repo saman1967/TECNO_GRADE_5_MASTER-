@@ -1,128 +1,195 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 const Color navy = Color(0xFF102A56);
+const Color blue = Color(0xFF1769AA);
 
 void main() => runApp(const TecnoGrade5App());
 
 class TecnoGrade5App extends StatelessWidget {
   const TecnoGrade5App({super.key});
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    title: 'TECNO GRADE 5 MASTER',
+    debugShowCheckedModeBanner: false,
+    theme: ThemeData(useMaterial3: true, colorScheme: ColorScheme.fromSeed(seedColor: blue),
+      scaffoldBackgroundColor: const Color(0xFFF7F9FC)),
+    home: const StudentDashboard(),
+  );
+}
+
+class StudentDashboard extends StatefulWidget {
+  const StudentDashboard({super.key});
+  @override
+  State<StudentDashboard> createState() => _StudentDashboardState();
+}
+
+class _StudentDashboardState extends State<StudentDashboard> {
+  late Future<Map<String, dynamic>> _content;
+  @override
+  void initState() { super.initState(); _content = _loadContent(); }
+
+  Future<Map<String, dynamic>> _loadContent() async {
+    final raw = await rootBundle.loadString('assets/content/grade5_lessons_si_term1.json');
+    return jsonDecode(raw) as Map<String, dynamic>;
+  }
 
   @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(backgroundColor: navy, foregroundColor: Colors.white,
+      title: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('TECNO GRADE 5 MASTER', style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
+        Text('SMART SCHOLARSHIP LEARNING SYSTEM', style: TextStyle(fontSize: 10)),
+      ])),
+    body: FutureBuilder<Map<String, dynamic>>(
+      future: _content,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) return const Center(child: CircularProgressIndicator());
+        if (snapshot.hasError || !snapshot.hasData) return Center(child: Text('පාඩම් දත්ත විවෘත කළ නොහැක: ${snapshot.error}'));
+        final subjects = (snapshot.data!['subjects'] as List).cast<Map<String, dynamic>>();
+        return LayoutBuilder(builder: (context, constraints) {
+          final columns = constraints.maxWidth > 850 ? 3 : constraints.maxWidth > 560 ? 2 : 1;
+          return SingleChildScrollView(padding: const EdgeInsets.all(18), child: Center(
+            child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1100), child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Container(width: double.infinity, padding: const EdgeInsets.all(24),
+                  decoration: BoxDecoration(gradient: const LinearGradient(colors: [navy, blue]), borderRadius: BorderRadius.circular(22)),
+                  child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('ආයුබෝවන්! 👋', style: TextStyle(color: Colors.white70)),
+                    SizedBox(height: 8),
+                    Text('ශිෂ්‍යත්වයට අදත් සූදානම් වෙමු!', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
+                    SizedBox(height: 8), Text('ඔබේ දැනුම දිනෙන් දින වැඩි කරගන්න.', style: TextStyle(color: Colors.white)),
+                  ])),
+                const SizedBox(height: 22),
+                const Text('විෂය අනුව පාඩම්', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: navy)),
+                const SizedBox(height: 5),
+                const Text('පළමු වාරය • Offline පාඩම්', style: TextStyle(color: Colors.black54)),
+                const SizedBox(height: 12),
+                GridView.builder(shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
+                  itemCount: subjects.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: columns,
+                    crossAxisSpacing: 12, mainAxisSpacing: 12, mainAxisExtent: 118),
+                  itemBuilder: (context, index) {
+                    final subject = subjects[index];
+                    final lessons = (subject['lessons'] as List);
+                    final ready = lessons.isNotEmpty;
+                    return Card(child: InkWell(borderRadius: BorderRadius.circular(16),
+                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => SubjectPage(subject: subject))),
+                      child: Padding(padding: const EdgeInsets.all(14), child: Row(children: [
+                        Icon(_subjectIcon(subject['id'] as String), color: blue, size: 30),
+                        const SizedBox(width: 12),
+                        Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text(subject['title'] as String, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                          const SizedBox(height: 5),
+                          Text(ready ? '${lessons.length} පාඩම් සූදානම්' : 'පාඩම් දත්ත සකස් වෙමින් පවතී',
+                            style: TextStyle(fontSize: 11, color: ready ? Colors.green.shade700 : Colors.black54)),
+                        ])),
+                        const Icon(Icons.chevron_right, color: Colors.black45),
+                      ]))));
+                  }),
+                const SizedBox(height: 18),
+                const Text('දත්ත සටහන: දැනට සිංහල සහ ගණිතය සඳහා ආරම්භක පාඩම් ඇතුළත් කර ඇත. අනෙක් විෂයයන් නිල මූලාශ්‍ර තහවුරු කිරීමෙන් පසු එකතු කෙරේ.',
+                  style: TextStyle(fontSize: 12, color: Colors.black54)),
+              ]))));
+        });
+      }),
+  );
+
+  IconData _subjectIcon(String id) => switch (id) {
+    'sinhala' => Icons.menu_book_rounded,
+    'mathematics' => Icons.calculate_rounded,
+    'environment' => Icons.eco_rounded,
+    'english' => Icons.language_rounded,
+    'religion' => Icons.volunteer_activism_rounded,
+    _ => Icons.translate_rounded,
+  };
+}
+
+class SubjectPage extends StatelessWidget {
+  final Map<String, dynamic> subject;
+  const SubjectPage({super.key, required this.subject});
+  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'TECNO GRADE 5 MASTER',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1769AA)),
-        scaffoldBackgroundColor: const Color(0xFFF7F9FC),
-      ),
-      home: const StudentDashboard(),
+    final lessons = (subject['lessons'] as List).cast<Map<String, dynamic>>();
+    return Scaffold(
+      appBar: AppBar(backgroundColor: navy, foregroundColor: Colors.white, title: Text(subject['title'] as String)),
+      body: lessons.isEmpty
+        ? const Center(child: Padding(padding: EdgeInsets.all(24), child: Text('මෙම විෂයට අදාළ නිල පාඩම් දත්ත තවම එකතු කර නැත. ඊළඟ යාවත්කාලීනයකදී එකතු කෙරේ.', textAlign: TextAlign.center)))
+        : ListView.separated(padding: const EdgeInsets.all(16), itemCount: lessons.length,
+          separatorBuilder: (_, __) => const SizedBox(height: 10),
+          itemBuilder: (context, index) {
+            final lesson = lessons[index];
+            return Card(child: ListTile(leading: CircleAvatar(backgroundColor: const Color(0xFFE6F0FA), child: Text('${index + 1}', style: const TextStyle(color: navy))),
+              title: Text(lesson['title'] as String, style: const TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: Text(lesson['summary'] as String),
+              trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => LessonPage(lesson: lesson)))));
+          }),
     );
   }
 }
 
-class StudentDashboard extends StatelessWidget {
-  const StudentDashboard({super.key});
-
+class LessonPage extends StatelessWidget {
+  final Map<String, dynamic> lesson;
+  const LessonPage({super.key, required this.lesson});
   @override
   Widget build(BuildContext context) {
-    final modules = <(String, String, IconData)>[
-      ('පාඩම්', 'විෂය නිර්දේශය අනුව ඉගෙනගන්න', Icons.menu_book_rounded),
-      ('ප්‍රශ්න පුහුණුව', 'දිනපතා ප්‍රශ්න විසඳන්න', Icons.quiz_rounded),
-      ('විභාග මධ්‍යස්ථානය', 'ආදර්ශ විභාග පුහුණුව', Icons.assignment_rounded),
-      ('AI ගුරුතුමා', 'සිංහලෙන් ප්‍රශ්න අහන්න', Icons.smart_toy_rounded),
-      ('මගේ ප්‍රගතිය', 'ලකුණු සහ ඉගෙනුම් වාර්තා', Icons.insights_rounded),
-      ('දෙමාපිය පාලකය', 'දරුවාගේ ඉගෙනුම නිරීක්ෂණය', Icons.family_restroom_rounded),
-    ];
+    final points = (lesson['content'] as List).cast<String>();
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF102A56),
-        foregroundColor: Colors.white,
-        title: const Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('TECNO GRADE 5 MASTER', style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
-            Text('SMART SCHOLARSHIP LEARNING SYSTEM', style: TextStyle(fontSize: 10)),
-          ],
-        ),
-      ),
-      body: LayoutBuilder(builder: (context, constraints) {
-        final columns = constraints.maxWidth > 700 ? 3 : constraints.maxWidth > 480 ? 2 : 1;
-        return SingleChildScrollView(
-          padding: const EdgeInsets.all(18),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1050),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(24),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(colors: [navy, Color(0xFF1769AA)]),
-                      borderRadius: BorderRadius.circular(22),
-                    ),
-                    child: const Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('ආයුබෝවන්! 👋', style: TextStyle(color: Colors.white70)),
-                        SizedBox(height: 8),
-                        Text('ශිෂ්‍යත්වයට අදත් සූදානම් වෙමු!',
-                          style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
-                        SizedBox(height: 8),
-                        Text('ඔබේ දැනුම දිනෙන් දින වැඩි කරගන්න.',
-                          style: TextStyle(color: Colors.white)),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 22),
-                  const Text('ඉගෙනුම් මධ්‍යස්ථානය',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: navy)),
-                  const SizedBox(height: 12),
-                  GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: modules.length,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: columns, crossAxisSpacing: 12, mainAxisSpacing: 12, mainAxisExtent: 125),
-                    itemBuilder: (context, index) {
-                      final item = modules[index];
-                      return Card(
-                        child: InkWell(
-                          borderRadius: BorderRadius.circular(16),
-                          onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('${item.$1} – ඉදිරි අදියරකදී සක්‍රීය වේ.'))),
-                          child: Padding(
-                            padding: const EdgeInsets.all(14),
-                            child: Row(children: [
-                              Icon(item.$3, color: const Color(0xFF1769AA), size: 30),
-                              const SizedBox(width: 12),
-                              Expanded(child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(item.$1, style: const TextStyle(fontWeight: FontWeight.bold)),
-                                  const SizedBox(height: 5),
-                                  Text(item.$2, style: const TextStyle(fontSize: 11, color: Colors.black54)),
-                                ],
-                              )),
-                            ]),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  const Text('Phase 01 Foundation preview. Lessons, examinations, offline content and AI services will be integrated in subsequent phases.',
-                    style: TextStyle(fontSize: 12, color: Colors.black54)),
-                ],
-              ),
-            ),
-          ),
-        );
-      }),
+      appBar: AppBar(backgroundColor: navy, foregroundColor: Colors.white, title: const Text('පාඩම')),
+      body: ListView(padding: const EdgeInsets.all(18), children: [
+        Text(lesson['title'] as String, style: const TextStyle(fontSize: 23, fontWeight: FontWeight.bold, color: navy)),
+        const SizedBox(height: 16),
+        const Text('අද ඉගෙනගනිමු', style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        ...points.map((p) => Card(child: Padding(padding: const EdgeInsets.all(14), child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Icon(Icons.check_circle, color: Colors.green), const SizedBox(width: 10), Expanded(child: Text(p, style: const TextStyle(fontSize: 15))),
+        ])))),
+        const SizedBox(height: 12),
+        Card(color: const Color(0xFFEAF3FC), child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('පුහුණු ක්‍රියාකාරකම', style: TextStyle(fontWeight: FontWeight.bold, color: navy)),
+          const SizedBox(height: 8), Text(lesson['activity'] as String),
+        ]))),
+        const SizedBox(height: 18),
+        FilledButton.icon(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => QuizPage(lesson: lesson))),
+          icon: const Icon(Icons.quiz), label: const Text('ප්‍රශ්න පුහුණුව ආරම්භ කරන්න')),
+      ]),
     );
+  }
+}
+
+class QuizPage extends StatefulWidget {
+  final Map<String, dynamic> lesson;
+  const QuizPage({super.key, required this.lesson});
+  @override
+  State<QuizPage> createState() => _QuizPageState();
+}
+
+class _QuizPageState extends State<QuizPage> {
+  int selected = -1;
+  bool checked = false;
+  @override
+  Widget build(BuildContext context) {
+    final questions = (widget.lesson['questions'] as List).cast<Map<String, dynamic>>();
+    final q = questions.first;
+    final options = (q['options'] as List).cast<String>();
+    final answer = q['answer'] as int;
+    return Scaffold(appBar: AppBar(backgroundColor: navy, foregroundColor: Colors.white, title: const Text('ප්‍රශ්න පුහුණුව')),
+      body: ListView(padding: const EdgeInsets.all(18), children: [
+        Text(widget.lesson['title'] as String, style: const TextStyle(color: navy, fontSize: 20, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 18), Text(q['q'] as String, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+        const SizedBox(height: 12),
+        ...List.generate(options.length, (i) => Card(child: RadioListTile<int>(
+          value: i, groupValue: selected, onChanged: checked ? null : (v) => setState(() => selected = v!),
+          title: Text(options[i])))),
+        const SizedBox(height: 12),
+        FilledButton(onPressed: selected < 0 || checked ? null : () => setState(() => checked = true), child: const Text('පිළිතුර පරීක්ෂා කරන්න')),
+        if (checked) Card(color: selected == answer ? const Color(0xFFE5F5E9) : const Color(0xFFFFF0E8),
+          child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(selected == answer ? 'නිවැරදියි! 🎉' : 'නැවත උත්සාහ කරමු', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17)),
+            const SizedBox(height: 6), Text(q['why'] as String),
+          ]))),
+      ]));
   }
 }
