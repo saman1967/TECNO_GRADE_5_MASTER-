@@ -2,7 +2,7 @@
   "product": "TECNO GRADE 5 MASTER",
   "grade": 5,
   "medium": "si",
-  "content_status": "official_source_mapping_in_progress",
+  "content_status": "pedagogy_framework_and_seed_lesson_plans_added_full_curriculum_transcription_pending",
   "curriculum_note": "The NIE Learning Lost Recovery resources are targeted recovery materials, not a substitute for the complete current Grade 5 syllabus or complete teacher guides. Use them as verified supplementary/term references only. Each authored lesson must be checked against the applicable official syllabus and teacher guide before being marked complete.",
   "learning_areas": [
     {
@@ -365,5 +365,35 @@
     "Bundle verified lesson data locally for offline use."
   ],
   "lessons": [],
-  "question_sets": []
+  "question_sets": [],
+  "pedagogy_framework": {
+    "title": "Teacher-led, child-centred gradual release",
+    "steps": [
+      "Activate prior knowledge",
+      "Share learning intentions",
+      "Teacher models and explains",
+      "Guided practice with feedback",
+      "Independent application",
+      "Formative assessment",
+      "Remedial/reteach and enrichment",
+      "Reflection and mastery check"
+    ],
+    "lesson_fields": [
+      "competency",
+      "learning_outcomes",
+      "lesson_content",
+      "teacher_explanation",
+      "worked_examples",
+      "visual_or_practical_activity",
+      "guided_practice",
+      "independent_practice",
+      "assessment",
+      "answer_explanations",
+      "remedial_support",
+      "source_url",
+      "source_page",
+      "verification_status"
+    ],
+    "rule": "A lesson is not complete until the applicable Grade 5 NIE syllabus and teacher-guide unit, outcomes, sequence and page references have been verified. Learning-loss recovery plans are not the full syllabus."
+  }
 }
