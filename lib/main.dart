@@ -49,7 +49,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
         if (snapshot.connectionState != ConnectionState.done) return const Center(child: CircularProgressIndicator());
         if (snapshot.hasError || !snapshot.hasData) return Center(child: Text('පාඩම් දත්ත විවෘත කළ නොහැක: ${snapshot.error}'));
         final subjects = (snapshot.data!['subjects'] as List).cast<Map<String, dynamic>>();
-        const subjectOrder = ['general-ability','sinhala','mathematics','environment','english','second-language','religion'];
+        const subjectOrder = ['general-ability','sinhala','mathematics','environment','elementary-science','english','second-language','religion','integrated-aesthetics','health-physical-education','co-curricular'];
         subjects.sort((a,b) => subjectOrder.indexOf(a['id']).compareTo(subjectOrder.indexOf(b['id'])));
         return LayoutBuilder(builder: (context, constraints) {
           final columns = constraints.maxWidth > 850 ? 3 : constraints.maxWidth > 560 ? 2 : 1;
@@ -66,7 +66,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                 const SizedBox(height: 22),
                 const Text('විෂය අනුව පාඩම්', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: navy)),
                 const SizedBox(height: 5),
-                const Text('පළමු වාරය • Offline පාඩම්', style: TextStyle(color: Colors.black54)),
+                const Text('සියලු ඉගෙනුම් අංශ • Offline පාඩම්', style: TextStyle(color: Colors.black54)),
                 const SizedBox(height: 12),
                 GridView.builder(shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
                   itemCount: subjects.length,
@@ -91,7 +91,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                       ]))));
                   }),
                 const SizedBox(height: 18),
-                const Text('දත්ත සටහන: දැනට සිංහල සහ ගණිතය සඳහා ආරම්භක පාඩම් ඇතුළත් කර ඇත. අනෙක් විෂයයන් නිල මූලාශ්‍ර තහවුරු කිරීමෙන් පසු එකතු කෙරේ.',
+                const Text('දත්ත සටහන: සියලු ඉගෙනුම් අංශ ලැයිස්තුගත කර ඇත. පාඩම් අන්තර්ගතය NIE ගුරු මාර්ගෝපදේශ අනුව තහවුරු කරමින් එකතු කෙරේ.',
                   style: TextStyle(fontSize: 12, color: Colors.black54)),
               ]))));
         });
@@ -104,6 +104,10 @@ class _StudentDashboardState extends State<StudentDashboard> {
     'environment' => Icons.eco_rounded,
     'english' => Icons.language_rounded,
     'religion' => Icons.volunteer_activism_rounded,
+    'integrated-aesthetics' => Icons.palette_rounded,
+    'health-physical-education' => Icons.sports_soccer_rounded,
+    'co-curricular' => Icons.groups_rounded,
+    'elementary-science' => Icons.science_rounded,
     _ => Icons.translate_rounded,
   };
 }
