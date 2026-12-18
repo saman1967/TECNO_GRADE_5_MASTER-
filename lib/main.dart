@@ -211,29 +211,72 @@ class QuizPage extends StatefulWidget {
 }
 
 class _QuizPageState extends State<QuizPage> {
+  int questionIndex = 0;
   int selected = -1;
+  int score = 0;
   bool checked = false;
+  bool finished = false;
+
   @override
   Widget build(BuildContext context) {
     final questions = (widget.lesson['questions'] as List).cast<Map<String, dynamic>>();
-    final q = questions.first;
+    if (questions.isEmpty) {
+      return Scaffold(appBar: AppBar(title: const Text('ප්‍රශ්න පුහුණුව')),
+        body: const Center(child: Text('තවම ප්‍රශ්න එකතු කර නැත.')));
+    }
+    if (finished) {
+      return Scaffold(
+        appBar: AppBar(backgroundColor: navy, foregroundColor: Colors.white, title: const Text('පුහුණුව අවසන්')),
+        body: Center(child: Padding(padding: const EdgeInsets.all(24), child: Column(
+          mainAxisSize: MainAxisSize.min, children: [
+            const Icon(Icons.emoji_events, color: Colors.amber, size: 64),
+            const SizedBox(height: 12),
+            const Text('ඔබේ ප්‍රතිඵලය', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: navy)),
+            const SizedBox(height: 8),
+            Text('$score / ${questions.length}', style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold)),
+            Text('නිවැරදි පිළිතුරු: $score  •  වැරදි පිළිතුරු: ${questions.length - score}'),
+            const SizedBox(height: 20),
+            FilledButton.icon(onPressed: () => setState(() { questionIndex=0; selected=-1; score=0; checked=false; finished=false; }),
+              icon: const Icon(Icons.refresh), label: const Text('නැවත පුහුණු වන්න')),
+          ],
+        ))),
+      );
+    }
+    final q = questions[questionIndex];
     final options = (q['options'] as List).cast<String>();
     final answer = q['answer'] as int;
-    return Scaffold(appBar: AppBar(backgroundColor: navy, foregroundColor: Colors.white, title: const Text('ප්‍රශ්න පුහුණුව')),
+    return Scaffold(
+      appBar: AppBar(backgroundColor: navy, foregroundColor: Colors.white, title: const Text('ප්‍රශ්න පුහුණුව')),
       body: ListView(padding: const EdgeInsets.all(18), children: [
         Text(widget.lesson['title'] as String, style: const TextStyle(color: navy, fontSize: 20, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 18), Text(q['q'] as String, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+        const SizedBox(height: 10),
+        LinearProgressIndicator(value: (questionIndex + 1) / questions.length),
+        const SizedBox(height: 8),
+        Text('ප්‍රශ්නය ${questionIndex + 1} / ${questions.length}    ලකුණු: $score',
+          style: const TextStyle(color: Colors.black54, fontWeight: FontWeight.w600)),
+        const SizedBox(height: 18),
+        Text(q['q'] as String, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
         const SizedBox(height: 12),
         ...List.generate(options.length, (i) => Card(child: RadioListTile<int>(
           value: i, groupValue: selected, onChanged: checked ? null : (v) => setState(() => selected = v!),
           title: Text(options[i])))),
         const SizedBox(height: 12),
-        FilledButton(onPressed: selected < 0 || checked ? null : () => setState(() => checked = true), child: const Text('පිළිතුර පරීක්ෂා කරන්න')),
-        if (checked) Card(color: selected == answer ? const Color(0xFFE5F5E9) : const Color(0xFFFFF0E8),
-          child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(selected == answer ? 'නිවැරදියි! 🎉' : 'නැවත උත්සාහ කරමු', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17)),
-            const SizedBox(height: 6), Text(q['why'] as String),
-          ]))),
-      ]));
+        if (!checked)
+          FilledButton(onPressed: selected < 0 ? null : () => setState(() { checked = true; if (selected == answer) score++; }),
+            child: const Text('පිළිතුර පරීක්ෂා කරන්න')),
+        if (checked) ...[
+          Card(color: selected == answer ? const Color(0xFFE5F5E9) : const Color(0xFFFFF0E8),
+            child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(selected == answer ? 'නිවැරදියි! 🎉' : 'නැවත උත්සාහ කරමු', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17)),
+              const SizedBox(height: 6), Text(q['why'] as String),
+            ]))),
+          const SizedBox(height: 12),
+          FilledButton.icon(onPressed: () => setState(() {
+            if (questionIndex + 1 < questions.length) { questionIndex++; selected=-1; checked=false; }
+            else { finished=true; }
+          }), icon: const Icon(Icons.arrow_forward), label: Text(questionIndex + 1 < questions.length ? 'ඊළඟ ප්‍රශ්නය' : 'ප්‍රතිඵල බලන්න')),
+        ],
+      ]),
+    );
   }
 }
