@@ -197,7 +197,7 @@ class LessonPage extends StatelessWidget {
         ]))),
         const SizedBox(height: 18),
         FilledButton.icon(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => QuizPage(lesson: lesson))),
-          icon: const Icon(Icons.quiz), label: const Text('ප්‍රශ්න පුහුණුව ආරම්භ කරන්න')),
+          icon: const Icon(Icons.quiz), label: Text('ප්‍රශ්න පුහුණුව ආරම්භ කරන්න (${(lesson['questions'] as List).length})')),
       ]),
     );
   }
