@@ -161,5 +161,63 @@
       "status": "content_pending_official_source",
       "lessons": []
     }
-  ]
+  ],
+  "religion_tracks": [
+    {
+      "id": "buddhism",
+      "title": "බුද්ධ ධර්මය",
+      "scope": "supplementary_separate_track",
+      "official_grade5_source_status": "needs_school_syllabus_confirmation",
+      "lessons": []
+    },
+    {
+      "id": "hinduism",
+      "title": "හින්දු ධර්මය",
+      "scope": "supplementary_separate_track",
+      "official_grade5_source_status": "needs_school_syllabus_confirmation",
+      "lessons": []
+    },
+    {
+      "id": "islam",
+      "title": "ඉස්ලාම් ධර්මය",
+      "scope": "supplementary_separate_track",
+      "official_grade5_source_status": "NIE Grade 5 recovery-plan resource listed",
+      "lessons": []
+    },
+    {
+      "id": "christianity",
+      "title": "ක්‍රිස්තියානි ධර්මය",
+      "scope": "supplementary_separate_track",
+      "official_grade5_source_status": "NIE Grade 5 recovery-plan resource listed",
+      "lessons": []
+    }
+  ],
+  "curriculum_sources": [
+    {
+      "title": "NIE Select Syllabi",
+      "url": "https://www.nie.lk/selesyll"
+    },
+    {
+      "title": "NIE Grade 5 Learning Outcomes / Recovery Plan",
+      "url": "https://nie.lk/llossrec3"
+    },
+    {
+      "title": "NIE Grade 5 Sinhala learning outcomes",
+      "url": "https://nie.lk/pdffiles/llossr/sNIE%20RECP%20G05T1%20AllSubjects.pdf"
+    },
+    {
+      "title": "NIE Grade 5 Tamil learning outcomes",
+      "url": "https://nie.lk/pdffiles/llossr/tNIE%20RECP%20G05T1%20Tamil.pdf"
+    },
+    {
+      "title": "Ministry e-Thaksalawa Grade 5 Mathematics",
+      "url": "https://e-thaksalawa.moe.gov.lk/lcms/course/section.php?id=5156"
+    },
+    {
+      "title": "Ministry e-Thaksalawa Grade 5 English",
+      "url": "https://e-thaksalawa.moe.gov.lk/lcms/mod/resource/view.php?id=39197&lang=si"
+    }
+  ],
+  "content_status": "partial_verified_scope_and_starter_lessons",
+  "note": "The NIE recovery-plan page includes Grade 5 Term 1 Tamil, Second National Language Sinhala, Mathematics, Environment Related Activities, Christianity and Islam resources. Buddhism and Hinduism are kept as separate optional supplementary tracks until the school's official Grade 5 religious syllabus is confirmed. This catalog does not claim complete coverage of all terms or all Grade 5 lessons."
 }
