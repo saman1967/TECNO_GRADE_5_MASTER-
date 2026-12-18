@@ -180,6 +180,18 @@ class ReligionTrackPage extends StatelessWidget {
   }
 }
 
+Widget _teachingSection(String heading, dynamic values) {
+  final items = (values as List? ?? const []).cast<String>();
+  return Card(child: Padding(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    Text(heading, style: const TextStyle(fontWeight: FontWeight.bold, color: navy)),
+    const SizedBox(height: 8),
+    ...items.asMap().entries.map((e) => Padding(padding: const EdgeInsets.only(bottom: 6), child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text('${e.key+1}. ', style: const TextStyle(fontWeight: FontWeight.bold, color: blue)),
+      Expanded(child: Text(e.value)),
+    ]))),
+  ])));
+}
+
 class LessonPage extends StatelessWidget {
   final Map<String, dynamic> lesson;
   const LessonPage({super.key, required this.lesson});
@@ -200,6 +212,25 @@ class LessonPage extends StatelessWidget {
           CircleAvatar(radius: 13, backgroundColor: const Color(0xFFE6F0FA), child: Text('${e.key+1}', style: const TextStyle(color: navy, fontSize: 12))),
           const SizedBox(width: 10), Expanded(child: Text(e.value, style: const TextStyle(fontSize: 15))),
         ])))),
+        if (lesson['lesson_plan'] is Map<String,dynamic>) ...[
+          const SizedBox(height: 16),
+          const Text('ගුරුවරයෙකු සමඟ පාඩම ඉගෙනගනිමු', style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold, color: navy)),
+          const SizedBox(height: 8),
+          _teachingSection('අද පාඩමෙන් ඉගෙනගන්නේ', lesson['lesson_plan']['objectives']),
+          _teachingSection('පෙර දැනුම මතක් කරගනිමු', lesson['lesson_plan']['prior_knowledge']),
+          _teachingSection('ගුරුවරයා පැහැදිලි කරයි', lesson['lesson_plan']['teacher_explanation']),
+          Card(color: const Color(0xFFEAF3FC), child: Padding(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text('උදාහරණයක් බලමු', style: TextStyle(fontWeight: FontWeight.bold, color: navy)),
+            const SizedBox(height: 8), Text(lesson['lesson_plan']['worked_example'] ?? ''),
+          ]))),
+          _teachingSection('එකට පුහුණු වෙමු', lesson['lesson_plan']['guided_practice']),
+          _teachingSection('දැන් ඔබම කර බලන්න', lesson['lesson_plan']['independent_practice']),
+          _teachingSection('ඔබට තේරුණාද බලමු', lesson['lesson_plan']['formative_assessment']),
+          Card(child: Padding(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text('තව ටිකක් පුහුණු වෙමු', style: TextStyle(fontWeight: FontWeight.bold, color: navy)),
+            const SizedBox(height: 8), Text(lesson['lesson_plan']['remedial_support'] ?? ''),
+          ]))),
+        ],
         const SizedBox(height: 14),
         Card(color: const Color(0xFFEAF3FC), child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('පුහුණු ක්‍රියාකාරකම', style: TextStyle(fontWeight: FontWeight.bold, color: navy)),
