@@ -1,0 +1,68 @@
+{
+  "product": "TECNO GRADE 5 MASTER",
+  "grade": 5,
+  "medium": "si",
+  "content_status": "catalog_foundation_only",
+  "curriculum_note": "As at 2026, the 2026 curriculum reform rollout starts with Grades 1 and 6; Grade 5 remains on the existing curriculum during this rollout. Confirm the applicable NIE syllabus and term materials before authoring each lesson.",
+  "learning_areas": [
+    {
+      "id": "sinhala",
+      "name_si": "සිංහල",
+      "status": "scope_to_verify",
+      "terms": []
+    },
+    {
+      "id": "mathematics",
+      "name_si": "ගණිතය",
+      "status": "scope_to_verify",
+      "terms": []
+    },
+    {
+      "id": "environment",
+      "name_si": "පරිසරය",
+      "status": "scope_to_verify",
+      "terms": []
+    },
+    {
+      "id": "english",
+      "name_si": "ඉංග්‍රීසි",
+      "status": "scope_to_verify",
+      "terms": []
+    },
+    {
+      "id": "buddhism",
+      "name_si": "බුද්ධ ධර්මය",
+      "status": "scope_to_verify",
+      "terms": []
+    },
+    {
+      "id": "tamil",
+      "name_si": "දෙමළ",
+      "status": "scope_to_verify",
+      "terms": []
+    }
+  ],
+  "official_nie_resources": [
+    {
+      "title": "NIE Select Syllabi",
+      "url": "https://www.nie.lk/selesyll"
+    },
+    {
+      "title": "NIE Learning Outcomes Based Sequence – Grade 5",
+      "url": "https://nie.lk/llossrec2"
+    },
+    {
+      "title": "NIE Grade 5 Sinhala learning outcomes and content",
+      "url": "https://nie.lk/pdffiles/llossr/sNIE%20RECP%20G05T1%20AllSubjects.pdf"
+    }
+  ],
+  "content_rules": [
+    "Do not invent or guess official syllabus units, lesson titles, learning outcomes or textbook page references.",
+    "Store source title, URL, term, subject and verification status for every lesson.",
+    "Write original explanations and practice questions; do not reproduce copyrighted textbook chapters.",
+    "Keep content bundled locally so lessons and question practice work offline.",
+    "Mark draft content as draft until reviewed against the official NIE source."
+  ],
+  "lessons": [],
+  "question_sets": []
+}
