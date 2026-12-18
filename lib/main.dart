@@ -75,7 +75,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                     final lessons = (subject['lessons'] as List);
                     final ready = lessons.isNotEmpty;
                     return Card(child: InkWell(borderRadius: BorderRadius.circular(16),
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => SubjectPage(subject: subject))),
+                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => subject['id'] == 'religion' ? ReligionTracksPage(tracks: (snapshot.data!['religion_tracks'] as List).cast<Map<String, dynamic>>()) : SubjectPage(subject: subject))),
                       child: Padding(padding: const EdgeInsets.all(14), child: Row(children: [
                         Icon(_subjectIcon(subject['id'] as String), color: blue, size: 30),
                         const SizedBox(width: 12),
@@ -126,6 +126,50 @@ class SubjectPage extends StatelessWidget {
               trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => LessonPage(lesson: lesson)))));
           }),
+    );
+  }
+}
+
+class ReligionTracksPage extends StatelessWidget {
+  final List<Map<String, dynamic>> tracks;
+  const ReligionTracksPage({super.key, required this.tracks});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(backgroundColor: navy, foregroundColor: Colors.white, title: const Text('ආගම හා සාරධර්ම')),
+    body: ListView.separated(
+      padding: const EdgeInsets.all(16),
+      itemCount: tracks.length,
+      separatorBuilder: (_, __) => const SizedBox(height: 10),
+      itemBuilder: (context, index) {
+        final track = tracks[index];
+        return Card(child: ListTile(
+          leading: const Icon(Icons.volunteer_activism, color: blue),
+          title: Text(track['title'] as String, style: const TextStyle(fontWeight: FontWeight.bold)),
+          subtitle: const Text('වෙනම ඉගෙනුම් අංශය'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ReligionTrackPage(track: track))),
+        ));
+      },
+    ),
+  );
+}
+
+class ReligionTrackPage extends StatelessWidget {
+  final Map<String, dynamic> track;
+  const ReligionTrackPage({super.key, required this.track});
+
+  @override
+  Widget build(BuildContext context) {
+    final lessons = (track['lessons'] as List?) ?? const [];
+    return Scaffold(
+      appBar: AppBar(backgroundColor: navy, foregroundColor: Colors.white, title: Text(track['title'] as String)),
+      body: lessons.isEmpty
+        ? const Center(child: Padding(
+            padding: EdgeInsets.all(24),
+            child: Text('මෙම ආගම සඳහා නිල 5 ශ්‍රේණි විෂය නිර්දේශය තහවුරු කර පාඩම් ඇතුළත් කරමින් පවතී. සියලු ආගම් සඳහා වෙන වෙනම පාඩම් ලබාදෙනු ඇත.', textAlign: TextAlign.center),
+          ))
+        : const Center(child: Text('පාඩම් සූදානම්')),
     );
   }
 }
