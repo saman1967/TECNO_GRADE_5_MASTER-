@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'pages/ai_study_page.dart';
+import 'pages/curriculum_lessons_page.dart';
 import 'pages/settings_page.dart';
 
 const navy = Color(0xFF102A56);
@@ -79,6 +80,8 @@ class _DashboardState extends State<Dashboard> {
           style: TextStyle(color: Colors.white, fontSize: 23, fontWeight: FontWeight.bold))),
       Card(child: ListTile(title: const Text('මගේ ඉගෙනුම් ප්‍රගතිය'),
         subtitle: Text('ලකුණු: ' + xp.toString() + ' XP  •  පුහුණු: ' + done.toString()))),
+      _tile('විෂය නිර්දේශය අනුව පාඩම්','සෑම පාඩමක්ම පියවරෙන් පියවර ඉගෙනගන්න',Icons.auto_stories,
+        () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CurriculumLessonsPage()))),
       _tile('AI ප්‍රශ්න හා පිළිතුරු','Gemini AI • ප්‍රශ්න සාදන්න • පිළිතුරු පැහැදිලි කරන්න',
         Icons.auto_awesome, () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AiStudyPage()))),
       _tile('I පත්‍රය','බුද්ධි පරීක්ෂණය • රටා • තර්කය',Icons.psychology,() => _openPaper('I')),
