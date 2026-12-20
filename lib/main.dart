@@ -58,6 +58,14 @@ class _LicenseGateState extends State<LicenseGate> {
 
   Future<void> _verifyAtStartup() async {
     try {
+      final profile = await Grade5LicenseService().savedProfile();
+      final hasProfile = (profile['client_name'] ?? '').trim().isNotEmpty &&
+          (profile['business_name'] ?? '').trim().isNotEmpty &&
+          (profile['phone'] ?? '').trim().isNotEmpty;
+      if (!hasProfile) {
+        if (mounted) setState(() => _checking = false);
+        return;
+      }
       final result = await Grade5LicenseService().refresh();
       final status = (result['status'] ?? result['license_status'] ?? '').toString().toUpperCase();
       final active = result['active'] == true || result['valid'] == true ||
