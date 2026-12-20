@@ -51,10 +51,13 @@ class _SettingsPageState extends State<SettingsPage> {
     ]));
 }
 
-class LicensePage extends StatefulWidget {
-  const LicensePage({super.key});
+class Grade5LicensePage extends StatefulWidget {
+  final bool gateMode;
+  final VoidCallback? onActivated;
+  final String? startupError;
+  const Grade5LicensePage({super.key, this.gateMode = false, this.onActivated, this.startupError});
   @override
-  State<LicensePage> createState() => _LicensePageState();
+  State<Grade5LicensePage> createState() => _LicensePageState();
 }
 class _LicensePageState extends State<LicensePage> {
   final _name = TextEditingController(), _business = TextEditingController();
@@ -87,9 +90,14 @@ class _LicensePageState extends State<LicensePage> {
         : await service.refresh();
       if (!mounted) return;
       setState(() {
-        _status = (result['status'] ?? 'UNKNOWN').toString();
+        _status = (result['status'] ?? result['license_status'] ?? 'UNKNOWN').toString();
         _message = (result['message'] ?? 'License status: ' + _status).toString();
       });
+      final normalized = _status.toUpperCase();
+      if (result['active'] == true || result['valid'] == true ||
+          normalized == 'ACTIVE' || normalized == 'VALID') {
+        widget.onActivated?.call();
+      }
     } catch (e) {
       if (mounted) setState(() {
         _status = 'CONNECTION_ERROR';
@@ -105,8 +113,16 @@ class _LicensePageState extends State<LicensePage> {
     super.dispose();
   }
   @override
-  Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text('TECNO License V2')),
+  Widget build(BuildContext context) => Scaffold(
+    appBar: widget.gateMode ? null : AppBar(title: const Text('TECNO License V2')),
     body: ListView(padding: const EdgeInsets.all(16), children: [
+      if (widget.gateMode) const Padding(
+        padding: EdgeInsets.only(bottom: 12),
+        child: Text('TECNO GRADE 5 MASTER', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold))),
+      if (widget.gateMode) const Text('මෙම App එක භාවිතයට පෙර TECNO Universal License V2 Activation අවශ්‍යයි.'),
+      if (widget.startupError != null) Card(child: Padding(
+        padding: const EdgeInsets.all(10), child: Text('License server සම්බන්ධතාව පරීක්ෂා කරන්න: ' + widget.startupError!))),
+
       Card(child: ListTile(leading: const Icon(Icons.verified_user, color: Colors.blue),
         title: Text('License: ' + _status, style: const TextStyle(fontWeight: FontWeight.bold)),
         subtitle: Text(_message))),
