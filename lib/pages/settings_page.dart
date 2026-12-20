@@ -118,7 +118,7 @@ class _LicensePageState extends State<LicensePage> {
       const SizedBox(height: 16),
       FilledButton(onPressed: _busy ? null : () => _run(true),
         child: Text(_busy ? 'Please wait...' : 'Send Activation Request')),
-      OutlinedButton(onPressed: _busy ? null : () => _run(false), child: const Text('Refresh License Status')),
+      OutlinedButton(onPressed: _busy ? null : () => _run(false), child: const Text('Refresh License Status')),\n      if (widget.gateMode) const Padding(padding: EdgeInsets.only(top: 10), child: Text('License approval ලැබෙන තුරු Dashboard එක විවෘත නොවේ.', style: TextStyle(fontSize: 12, color: Colors.black54))),
       const SizedBox(height: 12),
       const Text('Activation is completed only after approval in the TECNO Universal License Manager. No separate license database is created.',
         style: TextStyle(fontSize: 12, color: Colors.black54)),
