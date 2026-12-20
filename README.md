@@ -7,7 +7,8 @@ Sinhala-first learning app for the Sri Lankan Grade 5 Scholarship Examination on
 - Timed mock examination and local progress points.
 - AI question generation and answer explanation through a secured Supabase Edge Function.
 - Settings for Gemini model selection.
-- TECNO Universal License V2 activation and license status screen.
+- Mandatory TECNO Universal License V2 startup gate: unlicensed, pending, rejected, suspended, and expired installations cannot enter the dashboard.
+- Client activation requests are submitted to the existing Central License V2 project; dashboard access is granted only after the server confirms an ACTIVE license.
 - Release builds for Android APK and Windows Release package.
 
 ## Secure AI configuration
