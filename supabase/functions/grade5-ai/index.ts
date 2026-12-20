@@ -71,9 +71,9 @@ Deno.serve(async (req: Request) => {
     if (allowed !== true) return json({ ok: false, message: "AI request සීමාව ඉක්මවා ඇත. විනාඩියකින් නැවත උත්සාහ කරන්න." }, 429);
 
     const action = String(body.action ?? "");
-    const requestedModel = String(body.model ?? "gemini-2.5-flash-lite");
-    const model = ["gemini-2.5-flash-lite", "gemini-2.5-flash"].includes(requestedModel)
-      ? requestedModel : "gemini-2.5-flash-lite";
+    const requestedModel = String(body.model ?? "gemini-3.5-flash-lite");
+    const model = ["gemini-3.5-flash-lite", "gemini-3.8-flash"].includes(requestedModel)
+      ? requestedModel : "gemini-3.5-flash-lite";
     let prompt = "";
 
     if (action === "generate_question") {
@@ -120,22 +120,61 @@ Deno.serve(async (req: Request) => {
     }
 
     const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(GEMINI_API_KEY),
+      "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": GEMINI_API_KEY,
+        },
         body: JSON.stringify({
           contents: [{ role: "user", parts: [{ text: prompt }] }],
           generationConfig: { temperature: 0.45, responseMimeType: "application/json" },
         }),
       },
     );
-    const result = await response.json();
+    const rawProviderResponse = await response.text();
+    let result: Record<string, any> = {};
+    try {
+      result = rawProviderResponse ? JSON.parse(rawProviderResponse) : {};
+    } catch {
+      result = {};
+    }
     if (!response.ok) {
-      console.error("Gemini request failed with HTTP", response.status);
-      return json({ ok: false, message: response.status === 429
-        ? "AI සේවාව තාවකාලිකව කාර්යබහුලයි. පසුව උත්සාහ කරන්න."
-        : "Gemini AI සේවාවෙන් පිළිතුරක් ලබාගත නොහැකි විය." }, response.status === 429 ? 429 : 502);
+      const providerMessage = String(result?.error?.message ?? "");
+      const providerStatus = String(result?.error?.status ?? "");
+      console.error("Gemini request failed", JSON.stringify({
+        httpStatus: response.status,
+        model,
+        providerStatus,
+        providerMessage: providerMessage.slice(0, 240),
+      }));
+      if (response.status === 404) {
+        return json({
+          ok: false,
+          code: "GEMINI_MODEL_UNAVAILABLE",
+          message: "තෝරාගත් Gemini model එක මෙම API project එකට ලබාගත නොහැක. නව Gemini model එකකට මාරු කර නැවත උත්සාහ කරන්න.",
+        }, 502);
+      }
+      if (response.status === 401 || response.status === 403) {
+        return json({
+          ok: false,
+          code: "GEMINI_ACCESS_DENIED",
+          message: "Gemini API key හෝ Google AI project access අවසරය පරීක්ෂා කරන්න.",
+        }, 502);
+      }
+      if (response.status === 429) {
+        return json({
+          ok: false,
+          code: "GEMINI_RATE_LIMITED",
+          message: "Gemini AI සේවාව තාවකාලිකව කාර්යබහුලයි හෝ භාවිත සීමාව ඉක්මවා ඇත. පසුව උත්සාහ කරන්න.",
+        }, 429);
+      }
+      return json({
+        ok: false,
+        code: "GEMINI_PROVIDER_ERROR",
+        message: "Gemini AI server එකෙන් HTTP " + response.status + " දෝෂයක් ලැබුණි.",
+      }, 502);
     }
     const responseText = result?.candidates?.[0]?.content?.parts?.map((part: { text?: string }) => part.text ?? "").join("") ?? "";
     if (!responseText) return json({ ok: false, message: "AI ප්‍රතිචාරය හිස්ය. නැවත උත්සාහ කරන්න." }, 502);
