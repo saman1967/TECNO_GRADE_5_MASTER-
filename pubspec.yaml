@@ -1,13 +1,14 @@
 name: tecno_grade5_master
 description: Sinhala-first Grade 5 scholarship learning platform.
 publish_to: "none"
-version: 0.1.0+1
+version: 0.2.0+2
 environment:
   sdk: ">=3.4.0 <4.0.0"
 dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.8
+  http: ^1.2.2
   pdf: ^3.11.3
   printing: ^5.14.2
   share_plus: ^10.1.4
