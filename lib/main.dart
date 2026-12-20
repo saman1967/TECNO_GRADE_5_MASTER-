@@ -92,7 +92,7 @@ class _LicenseGateState extends State<LicenseGate> {
       )));
     }
     if (_active) return const Dashboard();
-    return LicensePage(gateMode: true, onActivated: _onActivated,
+    return Grade5LicensePage(gateMode: true, onActivated: _onActivated,
       startupError: _error);
   }
 }
