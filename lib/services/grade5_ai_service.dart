@@ -40,7 +40,7 @@ class Grade5AiService {
     'lesson_title': lessonTitle,
     'lesson_context': lessonContext,
     'learner_question': learnerQuestion,
-    'model': 'gemini-2.5-flash-lite',
+    'model': 'gemini-3.5-flash-lite',
   });
 
   Future<Map<String, dynamic>> explainAnswer({
