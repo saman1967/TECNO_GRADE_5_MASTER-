@@ -97,6 +97,24 @@ Deno.serve(async (req: Request) => {
         "JSON object එකක් පමණක් දෙන්න. keys: correct_answer (string), is_correct (boolean), explanation (string), steps (string), tip (string).",
         "ප්‍රශ්නය: " + question, "ශිෂ්‍ය පිළිතුර: " + studentAnswer,
       ].join("\n");
+    } else if (action === "teach_lesson") {
+      const subject = String(body.subject ?? "").slice(0, 100);
+      const lessonTitle = String(body.lesson_title ?? "").slice(0, 160);
+      const learnerQuestion = String(body.learner_question ?? "").slice(0, 1200);
+      const lessonContext = body.lesson_context && typeof body.lesson_context === "object"
+        ? JSON.stringify(body.lesson_context).slice(0, 9000) : "{}";
+      if (!subject || !lessonTitle) return json({ ok: false, message: "විෂය සහ පාඩමේ නම අවශ්‍යයි." }, 400);
+      prompt = [
+        "ඔබ ශ්‍රී ලංකාවේ 5 ශ්‍රේණියේ දරුවන්ට සිංහලෙන් උගන්වන ඉවසිලිවන්ත, මිත්‍රශීලී AI ගුරුවරයෙකි.",
+        "පහත දී ඇති පාඩම් සන්දර්භය පමණක් මූලික කරගෙන දරුවාට වයසට ගැළපෙන සරල සිංහලෙන් උගන්වන්න.",
+        "සන්දර්භයේ නැති නිල විෂය කරුණු, පාඩම් අංක හෝ පෙළපොත් පිටු අනුමාන කර නොකියන්න. තොරතුරු ප්‍රමාණවත් නැත්නම් එය පැහැදිලිව කියන්න.",
+        "පියවරෙන් පියවර පැහැදිලි කිරීමක්, දෛනික ජීවිතයෙන් සරල උදාහරණ 2ක්, දරුවාට කළ හැකි කෙටි ක්‍රියාකාරකමක් සහ එක් තේරුම්ගැනීමේ ප්‍රශ්නයක් සකස් කරන්න.",
+        "JSON object එකක් පමණක් දෙන්න. keys: simple_explanation (string), examples (array of strings), activity (string), check_question (string), answer_explanation (string), encouragement (string).",
+        "විෂය: " + subject,
+        "පාඩම: " + lessonTitle,
+        "දරුවාගේ ප්‍රශ්නය: " + (learnerQuestion || "මෙම පාඩම මුල සිට සරලව උගන්වන්න."),
+        "පාඩම් සන්දර්භය: " + lessonContext,
+      ].join("\\n");
     } else {
       return json({ ok: false, message: "Unknown AI action." }, 400);
     }
