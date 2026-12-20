@@ -29,6 +29,20 @@ class Grade5AiService {
   }) => _post({'action': 'generate_question', 'subject': subject, 'topic': topic,
     'difficulty': difficulty, 'model': model});
 
+  Future<Map<String, dynamic>> teachLesson({
+    required String subject,
+    required String lessonTitle,
+    required Map<String, dynamic> lessonContext,
+    required String learnerQuestion,
+  }) => _post({
+    'action': 'teach_lesson',
+    'subject': subject,
+    'lesson_title': lessonTitle,
+    'lesson_context': lessonContext,
+    'learner_question': learnerQuestion,
+    'model': 'gemini-2.5-flash-lite',
+  });
+
   Future<Map<String, dynamic>> explainAnswer({
     required String question, required String studentAnswer, required String model,
   }) => _post({'action': 'explain_answer', 'question': question,
