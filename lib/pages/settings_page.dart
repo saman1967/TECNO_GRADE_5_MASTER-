@@ -44,7 +44,7 @@ class _SettingsPageState extends State<SettingsPage> {
         title: const Text('TECNO Universal License V2'),
         subtitle: const Text('Activation request • Approval • Expiry status'),
         trailing: const Icon(Icons.chevron_right),
-        onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LicensePage()))),
+        onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const Grade5LicensePage()))),
       const SizedBox(height: 12),
       const Text('API keys are not stored in this app. Gemini access is handled by the secure TECNO server.',
         style: TextStyle(fontSize: 12, color: Colors.black54)),
@@ -59,7 +59,7 @@ class Grade5LicensePage extends StatefulWidget {
   @override
   State<Grade5LicensePage> createState() => _LicensePageState();
 }
-class _LicensePageState extends State<LicensePage> {
+class _LicensePageState extends State<Grade5LicensePage> {
   final _name = TextEditingController(), _business = TextEditingController();
   final _phone = TextEditingController(), _email = TextEditingController(), _address = TextEditingController();
   bool _busy = false;
@@ -134,7 +134,11 @@ class _LicensePageState extends State<LicensePage> {
       const SizedBox(height: 16),
       FilledButton(onPressed: _busy ? null : () => _run(true),
         child: Text(_busy ? 'Please wait...' : 'Send Activation Request')),
-      OutlinedButton(onPressed: _busy ? null : () => _run(false), child: const Text('Refresh License Status')),\n      if (widget.gateMode) const Padding(padding: EdgeInsets.only(top: 10), child: Text('License approval ලැබෙන තුරු Dashboard එක විවෘත නොවේ.', style: TextStyle(fontSize: 12, color: Colors.black54))),
+      OutlinedButton(onPressed: _busy ? null : () => _run(false), child: const Text('Refresh License Status')),
+      if (widget.gateMode) const Padding(
+        padding: EdgeInsets.only(top: 10),
+        child: Text('License approval ලැබෙන තුරු Dashboard එක විවෘත නොවේ.',
+          style: TextStyle(fontSize: 12, color: Colors.black54))),
       const SizedBox(height: 12),
       const Text('Activation is completed only after approval in the TECNO Universal License Manager. No separate license database is created.',
         style: TextStyle(fontSize: 12, color: Colors.black54)),
