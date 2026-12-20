@@ -12,7 +12,7 @@ class _AiStudyPageState extends State<AiStudyPage> with SingleTickerProviderStat
   final _topic = TextEditingController();
   final _question = TextEditingController();
   final _studentAnswer = TextEditingController();
-  String _subject = 'ගණිතය', _difficulty = 'මධ්‍යම', _model = 'gemini-2.5-flash-lite';
+  String _subject = 'ගණිතය', _difficulty = 'මධ්‍යම', _model = 'gemini-3.5-flash-lite';
   bool _busy = false;
   Map<String, dynamic>? _generated, _explanation;
   String? _error;
@@ -21,7 +21,14 @@ class _AiStudyPageState extends State<AiStudyPage> with SingleTickerProviderStat
   void initState() { super.initState(); _tabs = TabController(length: 2, vsync: this); _loadModel(); }
   Future<void> _loadModel() async {
     final prefs = await SharedPreferences.getInstance();
-    if (mounted) setState(() => _model = prefs.getString('g5_ai_model') ?? _model);
+    final savedModel = prefs.getString('g5_ai_model') ?? _model;
+    const supportedModels = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+    final selectedModel = supportedModels.contains(savedModel)
+        ? savedModel : 'gemini-3.5-flash-lite';
+    if (selectedModel != savedModel) {
+      await prefs.setString('g5_ai_model', selectedModel);
+    }
+    if (mounted) setState(() => _model = selectedModel);
   }
   @override
   void dispose() { _tabs.dispose(); _topic.dispose(); _question.dispose(); _studentAnswer.dispose(); super.dispose(); }
