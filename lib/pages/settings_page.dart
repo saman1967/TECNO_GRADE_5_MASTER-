@@ -8,14 +8,22 @@ class SettingsPage extends StatefulWidget {
   State<SettingsPage> createState() => _SettingsPageState();
 }
 class _SettingsPageState extends State<SettingsPage> {
-  String _model = 'gemini-2.5-flash-lite';
+  String _model = 'gemini-3.5-flash-lite';
   bool _sound = true;
   @override
   void initState() { super.initState(); _load(); }
   Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
     if (!mounted) return;
-    setState(() { _model = prefs.getString('g5_ai_model') ?? _model; _sound = prefs.getBool('g5_sound') ?? true; });
+    final savedModel = prefs.getString('g5_ai_model') ?? _model;
+    const supportedModels = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+    final selectedModel = supportedModels.contains(savedModel)
+        ? savedModel : 'gemini-3.5-flash-lite';
+    if (selectedModel != savedModel) {
+      await prefs.setString('g5_ai_model', selectedModel);
+    }
+    if (!mounted) return;
+    setState(() { _model = selectedModel; _sound = prefs.getBool('g5_sound') ?? true; });
   }
   Future<void> _saveModel(String value) async {
     final prefs = await SharedPreferences.getInstance();
@@ -33,8 +41,8 @@ class _SettingsPageState extends State<SettingsPage> {
       const Text('AI සැකසුම්', style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold)),
       DropdownButtonFormField<String>(value: _model, decoration: const InputDecoration(labelText: 'Gemini AI Model'),
         items: const [
-          DropdownMenuItem(value: 'gemini-2.5-flash-lite', child: Text('Gemini 2.5 Flash-Lite')),
-          DropdownMenuItem(value: 'gemini-2.5-flash', child: Text('Gemini 2.5 Flash')),
+          DropdownMenuItem(value: 'gemini-3.5-flash-lite', child: Text('Gemini 3.5 Flash-Lite · Recommended')),
+          DropdownMenuItem(value: 'gemini-3.8-flash', child: Text('Gemini 3.8 Flash')),
         ], onChanged: (value) { if (value != null) _saveModel(value); }),
       SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('ශබ්ද / Sound'),
         subtitle: const Text('App sound preference'), value: _sound, onChanged: _saveSound),
