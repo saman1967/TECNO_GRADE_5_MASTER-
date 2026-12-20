@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'pages/ai_study_page.dart';
 import 'pages/curriculum_lessons_page.dart';
 import 'pages/settings_page.dart';
+import 'services/grade5_license_service.dart';
 
 const navy = Color(0xFF102A56);
 const blue = Color(0xFF1769AA);
@@ -34,8 +35,58 @@ class TecnoGrade5App extends StatelessWidget {
     title: 'TECNO GRADE 5 MASTER', debugShowCheckedModeBanner: false,
     theme: ThemeData(useMaterial3: true, colorScheme: ColorScheme.fromSeed(seedColor: blue),
       appBarTheme: const AppBarTheme(backgroundColor: navy, foregroundColor: Colors.white)),
-    home: const Dashboard(),
+    home: const LicenseGate(),
   );
+}
+
+class LicenseGate extends StatefulWidget {
+  const LicenseGate({super.key});
+  @override
+  State<LicenseGate> createState() => _LicenseGateState();
+}
+
+class _LicenseGateState extends State<LicenseGate> {
+  bool _checking = true;
+  bool _active = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _verifyAtStartup();
+  }
+
+  Future<void> _verifyAtStartup() async {
+    try {
+      final result = await Grade5LicenseService().refresh();
+      final status = (result['status'] ?? result['license_status'] ?? '').toString().toUpperCase();
+      final active = result['active'] == true || result['valid'] == true ||
+          status == 'ACTIVE' || status == 'VALID';
+      if (!mounted) return;
+      setState(() { _active = active; _checking = false; });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() { _error = e.toString(); _checking = false; });
+    }
+  }
+
+  void _onActivated() {
+    if (mounted) setState(() => _active = true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_checking) {
+      return const Scaffold(body: Center(child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [CircularProgressIndicator(), SizedBox(height: 14),
+          Text('TECNO License V2 පරීක්ෂා කරමින්...')],
+      )));
+    }
+    if (_active) return const Dashboard();
+    return LicensePage(gateMode: true, onActivated: _onActivated,
+      startupError: _error);
+  }
 }
 
 class Dashboard extends StatefulWidget {
