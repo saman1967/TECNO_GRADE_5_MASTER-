@@ -1,20 +1,27 @@
 # TECNO GRADE 5 MASTER
 
-Sinhala-first Grade 5 scholarship learning app for Android and Windows.
+Sinhala-medium offline-first practice app focused only on the Sri Lankan Grade 5 Scholarship Examination.
 
-## Current status
-Phase 01 starter interface only. This is not the completed education product. Syllabus content, question papers, verified answers, full offline database, Groq AI backend, school/parent accounts and TECNO commercial licensing are not yet implemented.
+## Implemented in this phase
+- Paper I reasoning, number-pattern and logic practice
+- Paper II Sinhala, Mathematics and Environment-related practice
+- Offline MCQs with answer explanations
+- Timed mixed mock-practice mode
+- Local XP and completed-practice tracking
+- 365-day repeating weekly study-plan framework
+- Shared Flutter codebase for Windows and Android
 
-## Build locally
-Install Flutter stable and Android Studio, then:
+## Content status
+Bundled questions are original sample practice items, not official past papers or a complete syllabus transcription. The current Grade 5 NIE syllabus, teacher-guide outcomes, complete term-by-term lessons, reviewed question bank and official examination blueprint still require source verification and teacher review before being labelled complete.
+
+## Build
 ```bash
 flutter pub get
-flutter create --platforms=android,windows --org lk.tecno .
+flutter test
 flutter build apk --release
+flutter build windows --release
 ```
+GitHub Actions builds Android and Windows release artifacts on pushes to main and version tags.
 
-## GitHub Actions
-Push to main to build a test APK artifact. Push a version tag such as `v0.1.0` to build and publish a GitHub Release APK.
-
-## Secrets
-Never commit Groq keys, Supabase service-role keys, signing keys, or TECNO license secrets. Groq must be called through a protected server-side function. Commercial licensing must use the approved TECNO Universal License service.
+## Security
+Never commit API keys, Supabase service-role keys, signing keys or TECNO license secrets.
