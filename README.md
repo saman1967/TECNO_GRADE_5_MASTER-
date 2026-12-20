@@ -1,27 +1,33 @@
 # TECNO GRADE 5 MASTER
 
-Sinhala-medium offline-first practice app focused only on the Sri Lankan Grade 5 Scholarship Examination.
+Sinhala-first learning app for the Sri Lankan Grade 5 Scholarship Examination only.
 
-## Implemented in this phase
-- Paper I reasoning, number-pattern and logic practice
-- Paper II Sinhala, Mathematics and Environment-related practice
-- Offline MCQs with answer explanations
-- Timed mixed mock-practice mode
-- Local XP and completed-practice tracking
-- 365-day repeating weekly study-plan framework
-- Shared Flutter codebase for Windows and Android
+## Features
+- Paper I and Paper II practice with local sample questions.
+- Timed mock examination and local progress points.
+- AI question generation and answer explanation through a secured Supabase Edge Function.
+- Settings for Gemini model selection.
+- TECNO Universal License V2 activation and license status screen.
+- Release builds for Android APK and Windows Release package.
 
-## Content status
-Bundled questions are original sample practice items, not official past papers or a complete syllabus transcription. The current Grade 5 NIE syllabus, teacher-guide outcomes, complete term-by-term lessons, reviewed question bank and official examination blueprint still require source verification and teacher review before being labelled complete.
+## Secure AI configuration
+The Gemini API key is never placed in Flutter source, GitHub, APK, or EXE.
+
+In the existing tecno-central-license Supabase project, configure the Edge Function secret:
+- GEMINI_API_KEY = Gemini API key from Google AI Studio.
+
+The grade5-ai Edge Function checks the device's TECNO Universal License V2 activation and active license before calling Gemini. It uses the existing central license database; no new Supabase project or license database is created.
 
 ## Build
 ```bash
 flutter pub get
+flutter analyze
 flutter test
 flutter build apk --release
 flutter build windows --release
 ```
-GitHub Actions builds Android and Windows release artifacts on pushes to main and version tags.
 
-## Security
-Never commit API keys, Supabase service-role keys, signing keys or TECNO license secrets.
+The GitHub Actions workflows build the Android Release APK and Windows Release package.
+
+## Content status
+The offline questions are starter examples, not a complete official examination question bank. AI-generated questions should be reviewed by a qualified teacher before being treated as official exam content. The 365-day planner currently repeats a weekly learning pattern.
